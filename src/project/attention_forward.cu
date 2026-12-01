@@ -16,6 +16,60 @@
 
 __global__ static void attention_forward_kernel(float* out, const float* q, const float* k,
                                            const float* v, int B, int T, int NH, int HS) {
+    
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= B * NH * T) return;
+    
+    // Compute the head 
+    int h = i % NH;
+    
+    // Compute the row of the token
+    int r = i / NH;
+
+    // Compute the column of the token
+    int t = r % T;
+
+    // In which row my phrase starts
+    int r0 = r - t;
+
+    int C = NH * HS;
+
+    // Where is my row
+    const float* qt = q + r * C + h * HS;
+    float scale = 1.0f / sqrtf((float)HS);
+
+    // Compute the scores for this row
+    float scores [MAX_T]; 
+    float maxv = -1e30f;
+    for (int j = 0; j <= t; ++j) {
+        const float* kt = k + (r0 + j) * C + h * HS;
+        float dot = 0.0f;
+        for (int c = 0; c < HS; ++c) {
+            dot += qt[c] * kt[c];
+        }
+        dot *= scale;
+        scores[j] = dot;
+        if (dot > maxv) maxv = dot;
+    }
+
+    // Softmax
+    float sum = 0.0f;
+    for (int j = 0; j <= t; ++j) {
+        float e = expf(scores[j] - maxv);
+        scores[j] = e;
+        sum += e;
+    }
+
+    // Weigthed sum
+    float* ot = out + r * C + h * HS;
+    for (int s = 0; s < HS; s++) ot[s] = 0.0f;
+    for (int j = 0; j <= t; j++) {
+        const float* vt = v + (r0 + j) * C + h * HS;
+        float w = scores[j] / sum;
+        for (int s = 0; s < HS; s++) {
+            ot[s] += w * vt[s];
+        }
+    }
 }
 
 

@@ -11,6 +11,30 @@
 
 __global__ static void softmax_forward_kernel(float* out, const float* inp, int rows, int C) {
 
+    // Each thread handles one row
+    int r = blockIdx.x * blockDim.x + threadIdx.x;
+    if (r >= rows) return;
+    const float* x = inp + r * C;
+    float* y = out + r * C;
+
+    // Compute max for numerical stability
+    float maxv = x[0];
+    for (int c = 1; c < C; ++c) {
+        if (x[c] > maxv) maxv = x[c];
+    }
+
+    // Compute sum of exp(x - maxv)
+    float sum = 0.0f;
+    for (int c = 0; c < C; ++c) {
+        float e = expf(x[c] - maxv);
+        y[c] = e;
+        sum += e;
+    }
+
+    // Compute softmax output
+    for (int c = 0; c < C; ++c) {
+        y[c] /= sum;
+    }
 }
 
 void softmax_forward(const int version, float* d_out, const float* d_inp, const int rows, const int C) {
