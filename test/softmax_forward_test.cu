@@ -52,3 +52,8 @@ TEST(SoftmaxForward, V1) {
     softmax_forward_test(version);
 }
 
+TEST(SoftmaxForward, V2) {
+    constexpr auto version = 2;
+    softmax_forward_test(version);
+}
+

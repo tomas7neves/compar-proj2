@@ -7,6 +7,7 @@
 #include <cstdlib>
 #include <iostream>
 #include "project.h"
+#include "block_reduce.cuh"
 
 
 __global__ static void softmax_forward_kernel(float* out, const float* inp, int rows, int C) {
@@ -37,12 +38,44 @@ __global__ static void softmax_forward_kernel(float* out, const float* inp, int 
     }
 }
 
+// Version 2: one block per row. Threads read consecutive columns
+// (coalesced); the max and the sum are block reductions.
+__global__ static void softmax_forward_kernel2(float* out, const float* inp, int rows, int C) {
+    __shared__ float red[33];
+    const int r = blockIdx.x;
+    if (r >= rows) return;  // uniform for the whole block
+    const float* x = inp + (size_t)r * C;
+    float* y = out + (size_t)r * C;
+
+    float maxv = -INFINITY;
+    for (int c = threadIdx.x; c < C; c += blockDim.x) maxv = fmaxf(maxv, x[c]);
+    maxv = block_max(maxv, red);
+
+    float sum = 0.0f;
+    for (int c = threadIdx.x; c < C; c += blockDim.x) {
+        float e = expf(x[c] - maxv);
+        y[c] = e;
+        sum += e;
+    }
+    sum = block_sum(sum, red);
+
+    // each thread only rescales the elements it wrote itself
+    for (int c = threadIdx.x; c < C; c += blockDim.x) {
+        y[c] /= sum;
+    }
+}
+
 void softmax_forward(const int version, float* d_out, const float* d_inp, const int rows, const int C) {
     switch (version) {
         case 1: {
             int block = 128;
             int grid = (rows + block - 1) / block;
             softmax_forward_kernel<<<grid, block>>>(d_out, d_inp, rows, C);
+            break;
+        }
+        case 2: {
+            constexpr int block = 128;  // TODO: test with other values (multiple of 32)
+            softmax_forward_kernel2<<<rows, block>>>(d_out, d_inp, rows, C);
             break;
         }
 

@@ -6,6 +6,7 @@
 #include <cstdlib>
 #include <iostream>
 #include "project.h"
+#include "block_reduce.cuh"
 
 __global__ static void layernorm_forward_kernel(float* out, const float* inp,
                                            const float* weight, const float* bias,
@@ -39,6 +40,35 @@ __global__ static void layernorm_forward_kernel(float* out, const float* inp,
     }
 }
 
+// Version 2: one block per row. Threads read consecutive channels
+// (coalesced) and the sums are block reductions. Two passes (mean, then
+// variance), like the reference.
+__global__ static void layernorm_forward_kernel2(float* out, const float* inp,
+                                            const float* weight, const float* bias,
+                                            int rows, int C, float eps) {
+    __shared__ float red[33];
+    const int r = blockIdx.x;
+    if (r >= rows) return;  // uniform for the whole block
+    const float* x = inp + (size_t)r * C;
+    float* y = out + (size_t)r * C;
+
+    float sum = 0.0f;
+    for (int c = threadIdx.x; c < C; c += blockDim.x) sum += x[c];
+    const float mean = block_sum(sum, red) / (float)C;
+
+    float sq = 0.0f;
+    for (int c = threadIdx.x; c < C; c += blockDim.x) {
+        float d = x[c] - mean;
+        sq += d * d;
+    }
+    const float var = block_sum(sq, red) / (float)C;
+
+    const float rstd = 1.0f / sqrtf(var + eps);
+    for (int c = threadIdx.x; c < C; c += blockDim.x) {
+        y[c] = (x[c] - mean) * rstd * weight[c] + bias[c];
+    }
+}
+
 
 
 void layernorm_forward(const int version, float* d_out, const float* d_inp,
@@ -49,6 +79,11 @@ void layernorm_forward(const int version, float* d_out, const float* d_inp,
             int block = 128;
             int grid = (rows + block - 1) / block;
             layernorm_forward_kernel<<<grid, block>>>(d_out, d_inp, d_weight, d_bias, rows, C, eps);
+            break;
+        }
+        case 2: {
+            constexpr int block = 128;  // TODO: test with other values (multiple of 32)
+            layernorm_forward_kernel2<<<rows, block>>>(d_out, d_inp, d_weight, d_bias, rows, C, eps);
             break;
         }
 
