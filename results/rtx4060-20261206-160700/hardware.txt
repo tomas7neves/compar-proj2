@@ -1,0 +1,3 @@
+NVIDIA GeForce RTX 4060, driver 610.88, 8188 MiB, max SM clock 3180 MHz
+nvcc: Cuda compilation tools, release 12.6, V12.6.85 (Build cuda_12.6.r12.6/compiler.35059454_0, built Wed_Oct_30_01:18:48_PDT_2024)
+CPU: AMD Ryzen 5 3600X 6-Core Processor

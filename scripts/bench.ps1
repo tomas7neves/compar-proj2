@@ -30,7 +30,10 @@ $pipelines = 0, 1, 2, 3, 4
 
 function Build([string]$flags) {
     if (Test-Path build) { Remove-Item -Recurse -Force build }
-    cmake -S . -B build "-DCMAKE_CUDA_FLAGS=$flags" "-DCMAKE_CXX_FLAGS=$flags" | Out-Null
+    # *_FLAGS_INIT adds to the compiler defaults (MSVC's /EHsc /GR, ...) instead of replacing them
+    $cfg = @()
+    if ($flags) { $cfg = "-DCMAKE_CUDA_FLAGS_INIT=$flags", "-DCMAKE_CXX_FLAGS_INIT=$flags" }
+    cmake -S . -B build @cfg | Out-Null
     cmake --build build --config Release | Out-Null
     cmake --build build --config Release --target block_forward | Out-Null
     if ($LASTEXITCODE -ne 0) { throw "build failed" }

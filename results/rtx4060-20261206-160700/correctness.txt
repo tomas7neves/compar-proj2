@@ -1,0 +1,139 @@
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from Gelu
+[ RUN      ] Gelu.V1
+[gelu_forward] PASS  (max abs diff = 2.38419e-07 at index 211, tol = 0.001)
+version 1: 0.0171 ms/launch (avg over 100)
+[       OK ] Gelu.V1 (215 ms)
+[ RUN      ] Gelu.V2
+[gelu_forward] PASS  (max abs diff = 2.38419e-07 at index 211, tol = 0.001)
+version 2: 0.0156 ms/launch (avg over 100)
+[       OK ] Gelu.V2 (41 ms)
+[----------] 2 tests from Gelu (256 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (256 ms total)
+[  PASSED  ] 2 tests.
+
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from ResidualForward
+[ RUN      ] ResidualForward.V1
+[residual_forward] PASS  (max abs diff = 0 at index 0, tol = 0.0001)
+version 1: 0.0243 ms/launch (avg over 100)
+[       OK ] ResidualForward.V1 (205 ms)
+[ RUN      ] ResidualForward.V2
+[residual_forward] PASS  (max abs diff = 0 at index 0, tol = 0.0001)
+version 2: 0.0195 ms/launch (avg over 100)
+[       OK ] ResidualForward.V2 (56 ms)
+[----------] 2 tests from ResidualForward (262 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (262 ms total)
+[  PASSED  ] 2 tests.
+
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from LayernormForward
+[ RUN      ] LayernormForward.V1
+[layernorm_forward] PASS  (max abs diff = 7.15256e-07 at index 85728, tol = 0.001)
+version 1: 0.0646 ms/launch (avg over 100)
+[       OK ] LayernormForward.V1 (138 ms)
+[ RUN      ] LayernormForward.V2
+[layernorm_forward] PASS  (max abs diff = 1.43051e-06 at index 91084, tol = 0.001)
+version 2: 0.0149 ms/launch (avg over 100)
+[       OK ] LayernormForward.V2 (8 ms)
+[----------] 2 tests from LayernormForward (147 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (147 ms total)
+[  PASSED  ] 2 tests.
+
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from SoftmaxForward
+[ RUN      ] SoftmaxForward.V1
+[softmax_forward] PASS  (max abs diff = 1.49012e-08 at index 265501, tol = 0.001)
+version 1: 0.1230 ms/launch (avg over 50)
+[       OK ] SoftmaxForward.V1 (165 ms)
+[ RUN      ] SoftmaxForward.V2
+[softmax_forward] PASS  (max abs diff = 4.84288e-08 at index 451978, tol = 0.001)
+version 2: 0.0253 ms/launch (avg over 50)
+[       OK ] SoftmaxForward.V2 (20 ms)
+[----------] 2 tests from SoftmaxForward (186 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (186 ms total)
+[  PASSED  ] 2 tests.
+
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from AttentionForward
+[ RUN      ] AttentionForward.V1
+[attention_forward] PASS  (max abs diff = 1.78814e-07 at index 34370, tol = 0.001)
+version 1: 3.0319 ms/launch (avg over 20)
+[       OK ] AttentionForward.V1 (228 ms)
+[ RUN      ] AttentionForward.V2
+[attention_forward] PASS  (max abs diff = 1.78814e-07 at index 67295, tol = 0.001)
+version 2: 0.1196 ms/launch (avg over 20)
+[       OK ] AttentionForward.V2 (35 ms)
+[----------] 2 tests from AttentionForward (264 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (264 ms total)
+[  PASSED  ] 2 tests.
+
+== block_forward 1 gpu 0
+intermediate buffers: 13 allocations, 21.00 MB
+GPU (version 1, pipeline 0): 3.4869 ms/forward pass (avg over 10)
+[block_forward (end-to-end)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+
+== block_forward 1 gpu 1
+intermediate buffers: 10 allocations, 18.00 MB
+GPU (version 1, pipeline 1): 3.6072 ms/forward pass (avg over 10)
+[block_forward (end-to-end)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+
+== block_forward 1 gpu 2
+intermediate buffers: 10 allocations, 18.00 MB
+GPU (version 1, pipeline 2): 3.3897 ms/forward pass (avg over 10)
+[block_forward (end-to-end)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+
+== block_forward 1 gpu 3
+intermediate buffers: 6 allocations, 11.00 MB
+GPU (version 1, pipeline 3): 3.4940 ms/forward pass (avg over 10)
+[block_forward (end-to-end)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+
+== block_forward 1 gpu 4
+intermediate buffers: 6 allocations, 11.00 MB
+GPU (version 1, pipeline 4): 3.3539 ms/forward pass (avg over 10)
+[block_forward (end-to-end)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 0
+intermediate buffers: 13 allocations, 21.00 MB
+GPU (version 2, pipeline 0): 0.4541 ms/forward pass (avg over 10)
+[block_forward (end-to-end)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 1
+intermediate buffers: 10 allocations, 18.00 MB
+GPU (version 2, pipeline 1): 0.4068 ms/forward pass (avg over 10)
+[block_forward (end-to-end)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 2
+intermediate buffers: 10 allocations, 18.00 MB
+GPU (version 2, pipeline 2): 0.4073 ms/forward pass (avg over 10)
+[block_forward (end-to-end)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 3
+intermediate buffers: 6 allocations, 11.00 MB
+GPU (version 2, pipeline 3): 0.3987 ms/forward pass (avg over 10)
+[block_forward (end-to-end)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 4
+intermediate buffers: 6 allocations, 11.00 MB
+GPU (version 2, pipeline 4): 0.3832 ms/forward pass (avg over 10)
+[block_forward (end-to-end)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
