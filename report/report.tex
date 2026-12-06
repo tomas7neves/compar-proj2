@@ -16,11 +16,12 @@
 \begin{abstract}
 We implemented the five CUDA kernels of a pre-LN, GPT-2-style transformer block (GELU, residual add, LayerNorm,
 softmax and causal multi-head attention) and then optimised both the kernels and the assembled forward pass. On an
-NVIDIA RTX 4060, the first correct versions already run the block in 3.48\,ms against 612\,ms on the CPU, but 90\,\%
+NVIDIA RTX 4060, the first correct versions already run the block in 3.63\,ms against 603\,ms on the CPU, but 86\,\%
 of that time is attention. A second version of every kernel (vectorised loads, one block per row with warp-shuffle
-reductions, and shared-memory tiling with an online softmax for attention) brings the block to \todo{v2 time}, and
-pipeline changes (no Q/K/V split copies, a fused residual + LayerNorm, buffer reuse and a CUDA Graph) to
-\todo{final time}.
+reductions, and shared-memory tiling with an online softmax for attention) brings the block to 0.450\,ms
+($8.1\times$; attention alone $25.8\times$), and pipeline changes (no Q/K/V split copies, a fused residual +
+LayerNorm, buffer reuse and a CUDA Graph) to 0.383\,ms: $9.5\times$ the version 1 pipeline and $1575\times$ the
+CPU.
 \end{abstract}
 
 \keywords{CUDA, GPU, transformer, attention, kernel fusion, shared memory}
@@ -38,7 +39,7 @@ Every kernel has a version 1 (simple and correct) and a version 2 (optimised). B
 \textbf{Setup.} NVIDIA GeForce RTX 4060 (8\,GB, Ada, sm\_89), AMD Ryzen 5 3600X, Windows 11, CUDA 12.6,
 MSVC 19.30. \texttt{scripts/bench.ps1} reruns every measurement in this report. It first builds with
 \texttt{-DCHECK} (CUDA errors checked) and requires every test and every pipeline configuration to pass, then
-rebuilds without it and times each configuration \todo{5} times, interleaving the configurations so they see the
+rebuilds without it and times each configuration 5 times, interleaving the configurations so they see the
 same machine state. We report medians. The kernel tests time 20--100 launches with \texttt{cudaEvent}s; the block
 times 10 forward passes after an untimed warm-up.
 
@@ -46,9 +47,10 @@ times 10 forward passes after an untimed warm-up.
 \section{Version 1: correct kernels}
 GELU and residual use one thread per element; LayerNorm and softmax one thread per row; attention one thread per
 (batch, head, query), which computes the scores into a local array, applies the softmax and accumulates the
-weighted sum of $V$ in the output. All five match the CPU reference (Table~\ref{tab:kernels}).
+weighted sum of $V$ in the output. All five match the CPU reference (largest absolute difference
+$7.2\times10^{-7}$; Table~\ref{tab:kernels}).
 
-The profile is dominated by attention (3.13\,ms of a 3.48\,ms block). Reading the kernel explains why:
+The profile is dominated by attention (3.14\,ms of a 3.63\,ms block). Reading the kernel explains why:
 \begin{itemize}
 \item only $B\cdot NH\cdot T = 4096$ threads, i.e.\ 32 blocks of 128 for the GPU's 24 SMs;
 \item the \texttt{scores[MAX\_T]} array (1\,KB per thread) lives in local memory;
@@ -63,14 +65,17 @@ coalesced, and LayerNorm launches only 8 blocks (1024 rows / 128).
 
 \textbf{GELU and residual: \texttt{float4}.} Each thread loads and stores one \texttt{float4}, a quarter of the
 memory instructions for the same bytes; the last $N \bmod 4$ elements go one per thread, and the launcher falls
-back to version 1 if a pointer is not 16-byte aligned. Both kernels are memory bound, so the gain is limited by
-bandwidth: \todo{v1 $\rightarrow$ v2 times, effective GB/s vs.\ the 272\,GB/s of the card}.
+back to version 1 if a pointer is not 16-byte aligned. The gain is small: GELU 0.0186$\rightarrow$0.0151\,ms
+($1.23\times$), residual 0.0211$\rightarrow$0.0206\,ms (within noise). Both kernels move little data per byte
+of work: GELU reads and writes 8\,MB per launch, i.e.\ 555\,GB/s in version 2, twice the card's 272\,GB/s DRAM
+bandwidth. This is only possible because the 8--12\,MB working set of the repeated test launches stays in the
+24\,MB L2 cache, so these kernels are bound by L2 bandwidth and launch cost, which \texttt{float4} barely changes.
 
 \textbf{LayerNorm and softmax: one block per row.} A block of 128 threads handles one row: thread $i$ reads
 channels $i, i{+}128, \dots$ (coalesced), and the sums and the maximum are block reductions (warp shuffles, then one
 value per warp in shared memory, \texttt{block\_reduce.cuh}). LayerNorm keeps the reference's two passes (mean,
 then variance) for accuracy. The grid grows from 8 to 1024 blocks (LayerNorm) and from 32 to 4096 (softmax).
-\todo{times}.
+LayerNorm drops from 0.0651 to 0.0150\,ms ($4.3\times$) and softmax from 0.1159 to 0.0264\,ms ($4.4\times$).
 
 \textbf{Attention: tiling with an online softmax.} Version 2 follows the flash-attention idea~\cite{flashattn}.
 A block of 8 warps takes 8 consecutive queries of one (batch, head), one warp per query. The block walks the keys
@@ -80,91 +85,119 @@ key $j$; the softmax is updated online (running maximum $m$ and sum $\ell$, with
 by $e^{m_\text{old}-m_\text{new}}$), so the scores are never stored, and lane $d$ accumulates output channels $d$
 and $d{+}32$ in registers, written once at the end. This removes the local array and the global read-modify-writes,
 raises the grid from 32 to 512 blocks, and lifts the $T \le 256$ limit. Causal tiles entirely in a query's future
-are skipped. \todo{times; and achieved occupancy / shared memory per block from Nsight Compute if available}.
+are skipped. Each block uses 18.1\,KB of shared memory. Attention drops from 3.135 to 0.122\,ms ($25.8\times$),
+the largest gain of the project.
 
 \begin{table}[h]
-\caption{Kernel times (RTX 4060, ms per launch, median of \todo{5}).}
+\caption{Kernel times (RTX 4060, ms per launch, median of 5 runs).}
 \label{tab:kernels}
 \begin{tabular}{lrrr}
 \toprule
 kernel & v1 & v2 & speedup \\
 \midrule
-GELU ($2^{20}$ elements) & 0.0277$^*$ & \todo{} & \\
-residual ($2^{20}$) & 0.0225$^*$ & \todo{} & \\
-LayerNorm ($1024 \times 256$) & 0.0649$^*$ & \todo{} & \\
-softmax ($4096 \times 128$) & 0.1160$^*$ & \todo{} & \\
-attention ($B{=}8, T{=}128$) & 3.1339$^*$ & \todo{} & \\
+GELU ($2^{20}$ elements) & 0.0186 & 0.0151 & $1.23\times$ \\
+residual ($2^{20}$) & 0.0211 & 0.0206 & $1.02\times$ \\
+LayerNorm ($1024 \times 256$) & 0.0651 & 0.0150 & $4.34\times$ \\
+softmax ($4096 \times 128$) & 0.1159 & 0.0264 & $4.39\times$ \\
+attention ($B{=}8, T{=}128$) & 3.1351 & 0.1217 & $25.8\times$ \\
 \bottomrule
 \end{tabular}
-
-\smallskip
-\footnotesize $^*$single run on 3 Dec; to be replaced by the medians of \texttt{bench.ps1}.
 \end{table}
 
 %--------------------------------------------------------------------
 \section{Pipeline optimisation}
 \texttt{block\_forward [version] [gpu|cpu] [pipeline]} takes a pipeline level; each level adds one change to the
-previous one, so every change is measured on its own (Table~\ref{tab:pipeline}).
+previous one, so every change is measured on its own (Table~\ref{tab:pipeline}). We discuss the version 2
+column: with version 1, attention takes 3.1\,ms and the run-to-run spread (up to 0.15\,ms) hides most pipeline
+changes.
 
 \textbf{Level 1: no Q/K/V split.} The given pipeline copies the three $C$-wide column slices of the $[rows, 3C]$
 QKV projection into separate buffers (three \texttt{cudaMemcpy2D}, 3\,MB read and written). The attention kernels
 now take the row stride of $Q/K/V$ as a parameter, and a new launcher, \texttt{attention\_forward\_qkv}
 (\texttt{include/pipeline.h}), points them straight into the QKV buffer with a stride of $3C$. The launchers in
-\texttt{project.h} are unchanged.
+\texttt{project.h} are unchanged. Result: 0.450$\rightarrow$0.415\,ms ($-7.7\,\%$), the largest pipeline gain.
 
 \textbf{Level 2: residual + LayerNorm2 fused.} One kernel (one block per row) writes the residual and normalises
-it, instead of writing the residual to global memory and reading it back in a second launch.
+it, instead of writing the residual to global memory and reading it back in a second launch. Result:
+0.415$\rightarrow$0.398\,ms ($-4.3\,\%$).
 
 \textbf{Level 3: buffer reuse.} Intermediates whose lifetimes do not overlap share memory: LN1, attention and LN2
 outputs use one buffer, the output projection and FFN2 another, and GELU runs in place on the FFN1 output. The
 intermediates go from 13 allocations and 21\,MB to 6 and 11\,MB. We expect little effect on time, since the
-working set already fits in the 24\,MB L2 cache.
+working set already fits in the 24\,MB L2 cache. Result: 0.398$\rightarrow$0.400\,ms, no change, as expected;
+the gain is memory (7\,MB less than level 2), not time.
 
 \textbf{Level 4: CUDA Graph.} One forward pass is 13 operations (9 after the changes above), mostly short kernels, so
 launch overhead becomes visible once attention is fast. The pass is captured once into a CUDA Graph and replayed
 with one launch per pass. The fixed-signature launchers launch on the default stream, so the
 \texttt{block\_forward} target is built with \texttt{--default-stream per-thread}, whose stream can be captured;
 cuBLAS gets the same stream and an explicit workspace. Before the first replay every intermediate buffer is
-cleared, so an operation missing from the graph would fail the comparison with the CPU.
+cleared, so an operation missing from the graph would fail the comparison with the CPU. Result:
+0.400$\rightarrow$0.383\,ms ($-4.2\,\%$), about 2\,$\mu$s saved per launch.
 
 \textbf{Streams.} The operations of one forward pass form a single dependency chain (each step consumes the
 previous one's output), so there is no independent work inside a pass to overlap on separate streams. The only
 independent operations were the three split copies, which level 1 removes.
 
 \begin{table}[h]
-\caption{Forward pass (RTX 4060, ms, median of \todo{5}). CPU reference: 612\,ms$^*$.}
+\caption{Forward pass (RTX 4060, ms, median of 5 runs). CPU reference: 603\,ms.}
 \label{tab:pipeline}
 \begin{tabular}{lrr}
 \toprule
 pipeline level & kernels v1 & kernels v2 \\
 \midrule
-0 given pipeline & 3.48$^*$ & \todo{} \\
-1 no Q/K/V split & \todo{} & \todo{} \\
-2 + fused residual/LN2 & \todo{} & \todo{} \\
-3 + buffer reuse & \todo{} & \todo{} \\
-4 + CUDA Graph & \todo{} & \todo{} \\
+0 given pipeline & 3.626 & 0.450 \\
+1 no Q/K/V split & 3.451 & 0.415 \\
+2 + fused residual/LN2 & 3.394 & 0.398 \\
+3 + buffer reuse & 3.513 & 0.400 \\
+4 + CUDA Graph & 3.351 & 0.383 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 %--------------------------------------------------------------------
 \section{Discussion}
-\todo{After the measurements: what dominates the v2 block (attention vs.\ cuBLAS GEMMs vs.\ launch overhead);
-which version of each kernel is best (they need not share a number); limits (one GPU, a desktop with other
-applications open; Windows WDDM driver adds launch latency).}
+\textbf{Where the time goes now.} Summing the kernel test times of the operations in one pass (LN1, attention,
+the fused residual/LN2, GELU and the last residual) gives about 0.18\,ms of the final 0.383\,ms. This is an
+estimate, since the test sizes of the residual differ from the block's; it suggests that the remaining half is
+mostly the four cuBLAS GEMMs (1.6\,GFLOP in total), which this project does not optimise. Attention, 86\,\% of the
+version 1 block, is now about a third of the pass.
+
+\textbf{Which kernel versions.} Version 2 is faster than or equal to version 1 for every kernel, so the final
+pipeline uses version 2 everywhere. For the residual add the two versions are within noise: at this size the
+data stays in L2 and the cost is the launch.
+
+\textbf{What the pipeline changes are worth.} Together they save 15\,\% (0.450$\rightarrow$0.383\,ms), against
+$8\times$ from the kernels: once each kernel is efficient, the remaining costs are the copies, the extra global
+round trips and the launches, each worth a few percent.
+
+\textbf{Limits.} One GPU, in a desktop with other applications open; Windows' WDDM driver adds launch latency, which
+may make the CUDA Graph gain larger than it would be on Linux. Kernel times under 0.03\,ms vary widely between runs (softmax version 2: 0.018 to
+0.044\,ms), so we only draw conclusions from medians of 5 interleaved runs. The kernels were verified for the sizes of
+the assignment and, in development, for odd sizes ($N \bmod 4 \ne 0$, $T = 37, 100, 300$, $HS = 32, 128$).
 
 %--------------------------------------------------------------------
 \newpage
 \section*{Acknowledgements and AI usage}
-\todo{Same structure as Project 1: tools, rules, what was done with AI, example prompts, how it was verified.
-Hugo: Claude Code wrote the version 2 kernels, the pipeline levels and \texttt{bench.ps1} from his instructions;
-since his Mac has no NVIDIA GPU, they were first checked on a CPU emulation of CUDA (one OS thread per CUDA thread,
-barriers for \texttt{\_\_syncthreads}, emulated warp shuffles) against the CPU reference, then on the RTX 4060.}
+We used Claude Code (Anthropic, Claude Opus model) as a pair programmer, with the same rules as in Project 1:
+no AI signature on commits, and the AI never merges into \texttt{main}.
+
+\textbf{Hugo.} Claude Code set up the CUDA toolchain on the Windows PC (CUDA 12.6, Git) with Hugo's approval,
+reviewed the version 1 kernels, and wrote the version 2 kernels, the pipeline levels, \texttt{bench.ps1} and a
+first draft of this report, from Hugo's instructions (for example, ``continue the project and do everything you
+can, except the part on the desktop PC''). Hugo's Mac has no NVIDIA GPU, so the code was first checked on a CPU
+emulation of CUDA written for this purpose (one OS thread per CUDA thread, barriers for \texttt{\_\_syncthreads},
+emulated warp shuffles and graph capture), against the CPU reference and with a deliberately injected bug to
+confirm that the check catches errors; then on the RTX 4060 with \texttt{-DCHECK}. Every number in this report
+comes from \texttt{bench.ps1} on that machine.
+
+\textbf{Tomás.} \todo{Tomás: version 1 of the kernels, testing on Colab.}
 
 \section*{Individual contributions}
-\textbf{Tomás Neves, 72901 (\todo{\%}):} version 1 of the five kernels; \todo{}.
-\textbf{Hugo Feteira, 73658 (\todo{\%}):} build and measurements on the RTX 4060; version 2 of the kernels;
-pipeline optimisation; \todo{}.
+\textbf{Tomás Neves, 72901 (\todo{\%}):} version 1 of the five kernels and their tests on Google Colab;
+\todo{}.
+\textbf{Hugo Feteira, 73658 (\todo{\%}):} build and all measurements on the RTX 4060; review of the version 1
+kernels; version 2 of the five kernels; pipeline optimisation (levels 1--4); the measurement script; the report.
 
 \bibliographystyle{acm}
 \bibliography{refs}

@@ -12,6 +12,10 @@ param([int]$Reps = 5)
 # Continue: in PowerShell 5.1, stderr from native tools would otherwise abort the script;
 # failures are detected with $LASTEXITCODE and the PASS/FAIL lines instead.
 $ErrorActionPreference = "Continue"
+# Decimal points and UTF-8 files, whatever the Windows locale (PowerShell 5.1 defaults to UTF-16).
+[System.Threading.Thread]::CurrentThread.CurrentCulture = [cultureinfo]::InvariantCulture
+$PSDefaultParameterValues["Out-File:Encoding"] = "utf8"
+$PSDefaultParameterValues["Export-Csv:Encoding"] = "utf8"
 Set-Location (Split-Path $PSScriptRoot -Parent)
 
 $out = "results\" + (Get-Date -Format "yyyyMMdd-HHmmss")
