@@ -80,4 +80,7 @@ if(UNIX)
     target_link_libraries(reference PRIVATE m)
 endif()
 target_link_libraries(block_forward PRIVATE CUDA::cublas)
+# Kernel launches go to the per-thread default stream, which (unlike the
+# legacy default stream) can be captured into a CUDA Graph (pipeline level 4).
+target_compile_options(block_forward PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:--default-stream=per-thread>)
 set_target_properties(block_forward PROPERTIES EXCLUDE_FROM_ALL TRUE)

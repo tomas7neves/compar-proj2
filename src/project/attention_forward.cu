@@ -3,7 +3,10 @@
 // projection itself is a cuBLAS linear layer -- see
 // common/cublas_linear.cu -- not part of this kernel).
 //
-// q, k, v, out: [B, T, NH, HS] contiguous (== [B, T, C] with C = NH*HS).
+// q, k, v, out: [B, T, NH, HS] (== [B, T, C] with C = NH*HS). The kernels
+// take the row stride `ld` of q/k/v separately: ld = C for separate
+// buffers, ld = 3*C to read straight from the interleaved QKV projection
+// (attention_forward_qkv). out always has row stride C.
 //
 // This is the centerpiece kernel of the project
 
@@ -11,12 +14,13 @@
 #include <cstdlib>
 #include <iostream>
 #include "project.h"
+#include "pipeline.h"
 #include "block_reduce.cuh"
 
 #define MAX_T 256  // must be >= the T used at launch; bump if you need a longer sequence
 
 __global__ static void attention_forward_kernel(float* out, const float* q, const float* k,
-                                           const float* v, int B, int T, int NH, int HS) {
+                                           const float* v, int B, int T, int NH, int HS, int ld) {
     
     int i = blockIdx.x * blockDim.x + threadIdx.x;
     if (i >= B * NH * T) return;
@@ -36,14 +40,14 @@ __global__ static void attention_forward_kernel(float* out, const float* q, cons
     int C = NH * HS;
 
     // Where is my row
-    const float* qt = q + r * C + h * HS;
+    const float* qt = q + r * ld + h * HS;
     float scale = 1.0f / sqrtf((float)HS);
 
     // Compute the scores for this row
     float scores [MAX_T]; 
     float maxv = -1e30f;
     for (int j = 0; j <= t; ++j) {
-        const float* kt = k + (r0 + j) * C + h * HS;
+        const float* kt = k + (r0 + j) * ld + h * HS;
         float dot = 0.0f;
         for (int c = 0; c < HS; ++c) {
             dot += qt[c] * kt[c];
@@ -65,7 +69,7 @@ __global__ static void attention_forward_kernel(float* out, const float* q, cons
     float* ot = out + r * C + h * HS;
     for (int s = 0; s < HS; s++) ot[s] = 0.0f;
     for (int j = 0; j <= t; j++) {
-        const float* vt = v + (r0 + j) * C + h * HS;
+        const float* vt = v + (r0 + j) * ld + h * HS;
         float w = scores[j] / sum;
         for (int s = 0; s < HS; s++) {
             ot[s] += w * vt[s];
@@ -90,7 +94,7 @@ __global__ static void attention_forward_kernel(float* out, const float* q, cons
 #define ATT_MAX_HS 128
 
 __global__ static void attention_forward_kernel2(float* out, const float* q, const float* k,
-                                            const float* v, int T, int NH, int HS) {
+                                            const float* v, int T, int NH, int HS, int ld) {
     extern __shared__ float smem[];
     float* Ks = smem;                        // [ATT_TILE][HS + 1], padded: lane j reads row j
     float* Vs = Ks + ATT_TILE * (HS + 1);    // [ATT_TILE][HS]
@@ -106,11 +110,12 @@ __global__ static void attention_forward_kernel2(float* out, const float* q, con
     const bool valid = t < T;
     const int t_last = min(t0 + ATT_WARPS, T) - 1;  // last query of the block
     const float scale = 1.0f / sqrtf((float)HS);
-    const size_t base = (size_t)b * T * C + (size_t)h * HS;  // element (b, 0, h, 0)
+    const size_t base = (size_t)b * T * ld + (size_t)h * HS;      // q/k/v element (b, 0, h, 0)
+    const size_t out_base = (size_t)b * T * C + (size_t)h * HS;   // out element (b, 0, h, 0)
 
     float* qs = Qs + warp * HS;
     if (valid) {
-        for (int c = lane; c < HS; c += 32) qs[c] = q[base + (size_t)t * C + c];
+        for (int c = lane; c < HS; c += 32) qs[c] = q[base + (size_t)t * ld + c];
     }
 
     float m = -INFINITY;  // running max of the scores
@@ -130,7 +135,7 @@ __global__ static void attention_forward_kernel2(float* out, const float* q, con
             const int key = kt0 + j;
             float kv = 0.0f, vv = 0.0f;
             if (key < T) {
-                const size_t off = base + (size_t)key * C + c;
+                const size_t off = base + (size_t)key * ld + c;
                 kv = k[off];
                 vv = v[off];
             }
@@ -169,7 +174,7 @@ __global__ static void attention_forward_kernel2(float* out, const float* q, con
     }
 
     if (valid) {
-        float* ot = out + base + (size_t)t * C;
+        float* ot = out + out_base + (size_t)t * C;
 #pragma unroll
         for (int i = 0; i < ATT_MAX_HS / 32; ++i) {
             if (i < nd) ot[lane + 32 * i] = acc[i] / l;
@@ -178,8 +183,10 @@ __global__ static void attention_forward_kernel2(float* out, const float* q, con
 }
 
 
-void attention_forward(const int version, float* d_out, const float* d_q, const float* d_k,
-                        const float* d_v, const int B, const int T, const int NH, const int HS) {
+// Dispatches on `version`; q/k/v rows are `ld` floats apart (see top of file).
+static void launch_attention(const int version, float* d_out, const float* d_q, const float* d_k,
+                             const float* d_v, const int ld, const int B, const int T, const int NH,
+                             const int HS) {
     switch (version) {
         case 1: {
             if (T > MAX_T) {
@@ -190,7 +197,7 @@ void attention_forward(const int version, float* d_out, const float* d_q, const 
             const int total = B * NH * T;
             const int block = 128;  // TODO: test with other values
             int grid = (total + block - 1) / block;
-            attention_forward_kernel<<<grid, block>>>(d_out, d_q, d_k, d_v, B, T, NH, HS);
+            attention_forward_kernel<<<grid, block>>>(d_out, d_q, d_k, d_v, B, T, NH, HS, ld);
             break;
         }
 
@@ -202,7 +209,7 @@ void attention_forward(const int version, float* d_out, const float* d_q, const 
             }
             dim3 grid((T + ATT_WARPS - 1) / ATT_WARPS, NH, B);
             const size_t smem = (ATT_TILE * (HS + 1) + ATT_TILE * HS + ATT_WARPS * HS) * sizeof(float);
-            attention_forward_kernel2<<<grid, ATT_WARPS * 32, smem>>>(d_out, d_q, d_k, d_v, T, NH, HS);
+            attention_forward_kernel2<<<grid, ATT_WARPS * 32, smem>>>(d_out, d_q, d_k, d_v, T, NH, HS, ld);
             break;
         }
 
@@ -213,3 +220,13 @@ void attention_forward(const int version, float* d_out, const float* d_q, const 
     CUDA_CHECK(cudaGetLastError());
 }
 
+void attention_forward(const int version, float* d_out, const float* d_q, const float* d_k,
+                        const float* d_v, const int B, const int T, const int NH, const int HS) {
+    launch_attention(version, d_out, d_q, d_k, d_v, NH * HS, B, T, NH, HS);
+}
+
+void attention_forward_qkv(const int version, float* d_out, const float* d_qkv,
+                           const int B, const int T, const int NH, const int HS) {
+    const int C = NH * HS;
+    launch_attention(version, d_out, d_qkv, d_qkv + C, d_qkv + 2 * C, 3 * C, B, T, NH, HS);
+}

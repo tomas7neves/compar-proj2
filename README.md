@@ -228,3 +228,19 @@ Combine these with the `cudaEvent` timings printed by the tests. The
 deliverable is not just code that compiles: for each kernel version and
 each pipeline change, report the measured effect (time and relevant
 metrics) and explain why it improved, or why it did not.
+
+## Our changes (group: Tomás Neves, Hugo Feteira)
+
+- **Kernels:** every op has a `version 1` (simple) and a `version 2` (optimized) in its launcher;
+  the V2 test cases are at the bottom of each `test/<op>_test.cu`. `src/project/block_reduce.cuh`
+  holds the warp/block reductions shared by the version 2 kernels.
+- **Pipeline:** `block_forward [version] [gpu|cpu] [pipeline]`. The third argument picks the
+  pipeline optimization level, each adding to the previous one (default 4, all of them):
+  `0` the given pipeline, `1` attention reads Q/K/V straight from the QKV buffer
+  (`attention_forward_qkv`, `include/pipeline.h`), `2` fused residual add + LayerNorm2,
+  `3` reused intermediate buffers, `4` the forward pass replayed as a CUDA Graph.
+  The `block_forward` target is built with `--default-stream per-thread` so that level 4 can
+  capture the kernel launches.
+- **Measurements:** `scripts/bench.ps1` (Windows, Developer PowerShell for VS 2022) checks every
+  test and pipeline level with `-DCHECK`, then times them without it and writes the medians to
+  `results/<date-time>/summary.md`. The report is in `report/`.

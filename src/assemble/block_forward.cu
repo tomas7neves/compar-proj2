@@ -9,11 +9,18 @@
 // project.h. Once you've implemented and validated your optimized kernels
 // individually, swap them in here by changing the version argument.
 //
-// Usage: block_forward [version] [gpu|cpu]
+// Usage: block_forward [version] [gpu|cpu] [pipeline]
 //   version  kernel version passed to every launcher (default 1)
 //   gpu      (default) time the GPU forward pass, then check its output
 //            against the CPU reference chain (the check is not timed)
 //   cpu      time the CPU reference chain only (the baseline for speedups)
+//   pipeline pipeline optimization level, each one adding to the previous
+//            (default PIPELINE_MAX, the fully optimized pipeline):
+//              0  the given pipeline (three cudaMemcpy2D to split Q/K/V)
+//              1  attention reads Q/K/V straight from the QKV buffer
+//              2  residual add + LayerNorm2 fused into one kernel
+//              3  intermediate buffers reused (smaller memory footprint)
+//              4  the whole forward pass replayed as one CUDA Graph
 
 #include <algorithm>
 #include <chrono>
@@ -26,6 +33,8 @@
 #include "reference.h"
 #include "rng.h"
 #include "linear_forward.h"
+#include "pipeline.h"
+#include "../project/block_reduce.cuh"
 
 // Model sizes (the assignment's reference model).
 static constexpr int B = 8, T = 128, C = 256, NH = 4, HS = C / NH, FFN = 4 * C;
@@ -35,6 +44,11 @@ static constexpr float EPS = 1e-5f;
 // Number of timed GPU forward passes (after one untimed warm-up pass,
 // which absorbs one-off costs such as cuBLAS initialization).
 static constexpr int GPU_REPS = 10;
+
+static constexpr int PIPELINE_MAX = 4;
+
+// cuBLAS workspace set explicitly so the GEMMs can be captured into a CUDA Graph.
+static constexpr std::size_t CUBLAS_WORKSPACE_BYTES = 32u << 20;
 
 // Input and weights, shared by the GPU and CPU pipelines.
 namespace {
@@ -109,63 +123,143 @@ static void free_host_params(const Params &h) {
 // GPU pipeline
 // ----------------------------------------------------------------------
 
-// Intermediate device buffers of the GPU forward pass.
+// Intermediate device buffers of the GPU forward pass. From pipeline
+// level 3 on, buffers whose values are never alive at the same time share
+// memory, so several fields point to the same allocation.
 namespace {
 struct GpuBuffers {
     float *ln1_out, *qkv, *q, *k, *v, *attn_out, *attn_proj_out;
     float *resid1, *ln2_out, *ffn1_out, *gelu_out, *ffn2_out, *resid2;
+    float *owned[13];  // distinct allocations, freed once each
+    std::size_t sizes[13];  // their sizes in floats
+    int n_owned;
+    std::size_t bytes;
 };
 }
 
-static GpuBuffers make_gpu_buffers() {
-    GpuBuffers b{
-        device_alloc(ROWS * C),
-        device_alloc(ROWS * 3 * C),
-        device_alloc(ROWS * C),
-        device_alloc(ROWS * C),
-        device_alloc(ROWS * C),
-        device_alloc(ROWS * C),
-        device_alloc(ROWS * C),
-        device_alloc(ROWS * C),
-        device_alloc(ROWS * C),
-        device_alloc(ROWS * FFN),
-        device_alloc(ROWS * FFN),
-        device_alloc(ROWS * C),
-        device_alloc(ROWS * C)
-    };
+static float *owned_alloc(GpuBuffers &b, std::size_t n) {
+    float *p = device_alloc(n);
+    b.sizes[b.n_owned] = n;
+    b.owned[b.n_owned++] = p;
+    b.bytes += n * sizeof(float);
+    return p;
+}
+
+static GpuBuffers make_gpu_buffers(int level) {
+    GpuBuffers b{};
+    if (level < 3) {
+        b.ln1_out = owned_alloc(b, ROWS * C);
+        b.qkv = owned_alloc(b, ROWS * 3 * C);
+        if (level == 0) {  // only the split copies need separate Q/K/V buffers
+            b.q = owned_alloc(b, ROWS * C);
+            b.k = owned_alloc(b, ROWS * C);
+            b.v = owned_alloc(b, ROWS * C);
+        }
+        b.attn_out = owned_alloc(b, ROWS * C);
+        b.attn_proj_out = owned_alloc(b, ROWS * C);
+        b.resid1 = owned_alloc(b, ROWS * C);
+        b.ln2_out = owned_alloc(b, ROWS * C);
+        b.ffn1_out = owned_alloc(b, ROWS * FFN);
+        b.gelu_out = owned_alloc(b, ROWS * FFN);
+        b.ffn2_out = owned_alloc(b, ROWS * C);
+        b.resid2 = owned_alloc(b, ROWS * C);
+    } else {
+        // ln1_out is dead after the QKV projection, attn_out after the
+        // output projection, so LN1 -> attention -> LN2 share one buffer;
+        // attn_proj_out is dead after the first residual, so FFN2 reuses
+        // it; GELU runs in place on the FFN1 output.
+        float *rows_c = owned_alloc(b, ROWS * C);
+        b.ln1_out = b.attn_out = b.ln2_out = rows_c;
+        b.qkv = owned_alloc(b, ROWS * 3 * C);
+        b.attn_proj_out = b.ffn2_out = owned_alloc(b, ROWS * C);
+        b.resid1 = owned_alloc(b, ROWS * C);
+        b.ffn1_out = b.gelu_out = owned_alloc(b, ROWS * FFN);
+        b.resid2 = owned_alloc(b, ROWS * C);
+    }
     return b;
 }
 
 static void free_gpu_buffers(const GpuBuffers &b) {
-    float *all[] = {
-        b.ln1_out, b.qkv, b.q, b.k, b.v, b.attn_out, b.attn_proj_out,
-        b.resid1, b.ln2_out, b.ffn1_out, b.gelu_out, b.ffn2_out, b.resid2
-    };
-    for (float *p: all) CUDA_CHECK(cudaFree(p));
+    for (int i = 0; i < b.n_owned; i++) CUDA_CHECK(cudaFree(b.owned[i]));
+}
+
+// Pipeline level 2: out_resid = a + b and out_ln = LayerNorm(out_resid) in
+// one pass, one block per row. Saves a launch and a global-memory round
+// trip of the residual (written once, never read back from global by a
+// second kernel). Same two-pass mean/variance as the reference.
+__global__ static void residual_layernorm_kernel(float *out_resid, float *out_ln,
+                                                 const float *a, const float *b,
+                                                 const float *weight, const float *bias,
+                                                 int rows, int C, float eps) {
+    __shared__ float red[33];
+    const int r = blockIdx.x;
+    if (r >= rows) return;  // uniform for the whole block
+    const float *ar = a + (std::size_t)r * C;
+    const float *br = b + (std::size_t)r * C;
+    float *res = out_resid + (std::size_t)r * C;
+    float *y = out_ln + (std::size_t)r * C;
+
+    // each thread only re-reads the residual values it wrote itself
+    float sum = 0.0f;
+    for (int c = threadIdx.x; c < C; c += blockDim.x) {
+        float v = ar[c] + br[c];
+        res[c] = v;
+        sum += v;
+    }
+    const float mean = block_sum(sum, red) / (float)C;
+
+    float sq = 0.0f;
+    for (int c = threadIdx.x; c < C; c += blockDim.x) {
+        float d = res[c] - mean;
+        sq += d * d;
+    }
+    const float var = block_sum(sq, red) / (float)C;
+
+    const float rstd = 1.0f / sqrtf(var + eps);
+    for (int c = threadIdx.x; c < C; c += blockDim.x) {
+        y[c] = (res[c] - mean) * rstd * weight[c] + bias[c];
+    }
+}
+
+static void residual_layernorm(float *out_resid, float *out_ln, const float *a, const float *b,
+                               const float *weight, const float *bias, int rows, int C, float eps) {
+    constexpr int block = 128;  // multiple of 32
+    residual_layernorm_kernel<<<rows, block>>>(out_resid, out_ln, a, b, weight, bias, rows, C, eps);
+    CUDA_CHECK(cudaGetLastError());
 }
 
 // One forward pass on the GPU. Input and weights in `d` (device
 // pointers); result left in b.resid2. Does not end with a device
 // synchronization: callers must synchronize before reading the result.
-static void gpu_forward(int version, cublasHandle_t cublas, const Params &d, const GpuBuffers &b) {
+static void gpu_forward(int version, int level, cublasHandle_t cublas, const Params &d,
+                        const GpuBuffers &b) {
     layernorm_forward(version, b.ln1_out, d.x, d.ln1_w, d.ln1_b, ROWS, C, EPS);
     linear_forward_cublas(cublas, b.qkv, b.ln1_out, d.qkv_w, ROWS, C, 3 * C);
 
-    // b.qkv is [ROWS, 3*C] (Q, K, V concatenated per row); attention_forward
-    // expects each of Q/K/V as its own contiguous [ROWS, C] buffer, so pull
-    // the three C-wide column slices out with a strided 2D device-to-device
-    // copy (src pitch 3*C floats/row, dst pitch C floats/row).
-    CUDA_CHECK(cudaMemcpy2D(b.q, C * sizeof(float), b.qkv + 0 * C, 3 * C * sizeof(float),
-                            C * sizeof(float), ROWS, cudaMemcpyDeviceToDevice));
-    CUDA_CHECK(cudaMemcpy2D(b.k, C * sizeof(float), b.qkv + 1 * C, 3 * C * sizeof(float),
-                            C * sizeof(float), ROWS, cudaMemcpyDeviceToDevice));
-    CUDA_CHECK(cudaMemcpy2D(b.v, C * sizeof(float), b.qkv + 2 * C, 3 * C * sizeof(float),
-                            C * sizeof(float), ROWS, cudaMemcpyDeviceToDevice));
+    if (level >= 1) {
+        // Q, K and V are read in place from the interleaved [ROWS, 3*C] buffer.
+        attention_forward_qkv(version, b.attn_out, b.qkv, B, T, NH, HS);
+    } else {
+        // b.qkv is [ROWS, 3*C] (Q, K, V concatenated per row); attention_forward
+        // expects each of Q/K/V as its own contiguous [ROWS, C] buffer, so pull
+        // the three C-wide column slices out with a strided 2D device-to-device
+        // copy (src pitch 3*C floats/row, dst pitch C floats/row).
+        CUDA_CHECK(cudaMemcpy2D(b.q, C * sizeof(float), b.qkv + 0 * C, 3 * C * sizeof(float),
+                                C * sizeof(float), ROWS, cudaMemcpyDeviceToDevice));
+        CUDA_CHECK(cudaMemcpy2D(b.k, C * sizeof(float), b.qkv + 1 * C, 3 * C * sizeof(float),
+                                C * sizeof(float), ROWS, cudaMemcpyDeviceToDevice));
+        CUDA_CHECK(cudaMemcpy2D(b.v, C * sizeof(float), b.qkv + 2 * C, 3 * C * sizeof(float),
+                                C * sizeof(float), ROWS, cudaMemcpyDeviceToDevice));
 
-    attention_forward(version, b.attn_out, b.q, b.k, b.v, B, T, NH, HS);
+        attention_forward(version, b.attn_out, b.q, b.k, b.v, B, T, NH, HS);
+    }
     linear_forward_cublas(cublas, b.attn_proj_out, b.attn_out, d.attn_proj_w, ROWS, C, C);
-    residual_forward(version, b.resid1, d.x, b.attn_proj_out, ROWS * C);
-    layernorm_forward(version, b.ln2_out, b.resid1, d.ln2_w, d.ln2_b, ROWS, C, EPS);
+    if (level >= 2) {
+        residual_layernorm(b.resid1, b.ln2_out, d.x, b.attn_proj_out, d.ln2_w, d.ln2_b, ROWS, C, EPS);
+    } else {
+        residual_forward(version, b.resid1, d.x, b.attn_proj_out, ROWS * C);
+        layernorm_forward(version, b.ln2_out, b.resid1, d.ln2_w, d.ln2_b, ROWS, C, EPS);
+    }
     linear_forward_cublas(cublas, b.ffn1_out, b.ln2_out, d.ffn1_w, ROWS, C, FFN);
     gelu_forward(version, b.gelu_out, b.ffn1_out, ROWS * FFN);
     linear_forward_cublas(cublas, b.ffn2_out, b.gelu_out, d.ffn2_w, ROWS, FFN, C);
@@ -176,7 +270,7 @@ static void gpu_forward(int version, cublasHandle_t cublas, const Params &d, con
 // the result back into `out` (ROWS*C floats). The timed region is the
 // forward pass only (device input -> device output): allocation, the
 // host<->device transfers and the warm-up pass are excluded.
-static void run_gpu(int version, const Params &h, float *out) {
+static void run_gpu(int version, int level, const Params &h, float *out) {
     Params d{
         to_device(h.x, ROWS * C),
         to_device(h.ln1_w, C),
@@ -188,31 +282,70 @@ static void run_gpu(int version, const Params &h, float *out) {
         to_device(h.ffn1_w, FFN * C),
         to_device(h.ffn2_w, C * FFN)
     };
-    GpuBuffers b = make_gpu_buffers();
+    GpuBuffers b = make_gpu_buffers(level);
+    printf("intermediate buffers: %d allocations, %.2f MB\n", b.n_owned, b.bytes / (1024.0 * 1024.0));
 
+    // Everything runs on the per-thread default stream (the block_forward
+    // target is built with --default-stream per-thread), the only stream
+    // the fixed-signature kernel launchers can be captured from. cuBLAS
+    // gets the same stream and its own workspace, so it can be captured
+    // into a graph too (level 4).
+    const cudaStream_t stream = cudaStreamPerThread;
+    float *cublas_ws = device_alloc(CUBLAS_WORKSPACE_BYTES / sizeof(float));
     cublasHandle_t cublas;
     cublasCreate(&cublas);
+    cublasSetStream(cublas, stream);
+    cublasSetWorkspace(cublas, cublas_ws, CUBLAS_WORKSPACE_BYTES);
 
-    // Warm-up (untimed).
-    gpu_forward(version, cublas, d, b);
-    CUDA_CHECK(cudaDeviceSynchronize());
+    // Warm-up (untimed). Also absorbs cuBLAS initialization before a capture.
+    gpu_forward(version, level, cublas, d, b);
+    CUDA_CHECK(cudaStreamSynchronize(stream));
+
+    // Level 4: record one forward pass (9 operations) as a CUDA Graph,
+    // then replay it with a single launch per pass. Capture and
+    // instantiation are setup, like the allocations, and are not timed.
+    cudaGraph_t graph = nullptr;
+    cudaGraphExec_t graph_exec = nullptr;
+    if (level >= 4) {
+        CUDA_CHECK(cudaStreamBeginCapture(stream, cudaStreamCaptureModeGlobal));
+        gpu_forward(version, level, cublas, d, b);
+        CUDA_CHECK(cudaStreamEndCapture(stream, &graph));
+        CUDA_CHECK(cudaGraphInstantiateWithFlags(&graph_exec, graph, 0));
+        // Clear every intermediate buffer first: if the graph missed an
+        // operation, the final comparison with the CPU reference fails
+        // instead of reusing the warm-up's values.
+        for (int i = 0; i < b.n_owned; i++) {
+            CUDA_CHECK(cudaMemsetAsync(b.owned[i], 0, b.sizes[i] * sizeof(float), stream));
+        }
+        CUDA_CHECK(cudaGraphLaunch(graph_exec, stream));  // warm-up of the graph itself
+        CUDA_CHECK(cudaStreamSynchronize(stream));
+    }
 
     cudaEvent_t start, stop;
     CUDA_CHECK(cudaEventCreate(&start));
     CUDA_CHECK(cudaEventCreate(&stop));
-    CUDA_CHECK(cudaEventRecord(start));
-    for (int i = 0; i < GPU_REPS; i++) gpu_forward(version, cublas, d, b);
-    CUDA_CHECK(cudaEventRecord(stop));
+    CUDA_CHECK(cudaEventRecord(start, stream));
+    for (int i = 0; i < GPU_REPS; i++) {
+        if (graph_exec) CUDA_CHECK(cudaGraphLaunch(graph_exec, stream));
+        else gpu_forward(version, level, cublas, d, b);
+    }
+    CUDA_CHECK(cudaEventRecord(stop, stream));
     CUDA_CHECK(cudaEventSynchronize(stop));
     float ms = 0;
     CUDA_CHECK(cudaEventElapsedTime(&ms, start, stop));
-    printf("GPU (version %d): %.4f ms/forward pass (avg over %d)\n", version, ms / GPU_REPS, GPU_REPS);
+    printf("GPU (version %d, pipeline %d): %.4f ms/forward pass (avg over %d)\n",
+           version, level, ms / GPU_REPS, GPU_REPS);
 
     CUDA_CHECK(cudaMemcpy(out, b.resid2, ROWS * C * sizeof(float), cudaMemcpyDeviceToHost));
 
     CUDA_CHECK(cudaEventDestroy(start));
     CUDA_CHECK(cudaEventDestroy(stop));
+    if (graph_exec) {
+        CUDA_CHECK(cudaGraphExecDestroy(graph_exec));
+        CUDA_CHECK(cudaGraphDestroy(graph));
+    }
     cublasDestroy(cublas);
+    CUDA_CHECK(cudaFree(cublas_ws));
     free_gpu_buffers(b);
     float *params[] = {
         d.x, d.ln1_w, d.ln1_b, d.qkv_w, d.attn_proj_w,
@@ -264,16 +397,18 @@ static void cpu_forward(const Params &h, float *out) {
 }
 
 static void usage(const char *prog) {
-    std::cerr << "Usage: " << prog << " [version] [gpu|cpu]" << std::endl;
+    std::cerr << "Usage: " << prog << " [version] [gpu|cpu] [pipeline 0-" << PIPELINE_MAX << "]" << std::endl;
     std::exit(1);
 }
 
 int main(int argc, char **argv) {
-    if (argc > 3) usage(argv[0]);
+    if (argc > 4) usage(argv[0]);
     const int version = (argc > 1) ? std::stoi(argv[1]) : 1;
     std::string device = (argc > 2) ? argv[2] : "gpu";
     std::transform(device.begin(), device.end(), device.begin(), ::tolower);
     if (device != "gpu" && device != "cpu") usage(argv[0]);
+    const int level = (argc > 3) ? std::stoi(argv[3]) : PIPELINE_MAX;
+    if (level < 0 || level > PIPELINE_MAX) usage(argv[0]);
 
     // Keep the pipeline inputs reproducible; the fixed seed is intentional.
     std::srand(1234); // NOLINT(cert-msc51-cpp)
@@ -290,7 +425,7 @@ int main(int argc, char **argv) {
     }
     else {
         float *gpu_out = host_alloc(ROWS * C);
-        run_gpu(version, h, gpu_out);
+        run_gpu(version, level, h, gpu_out);
 
         // Correctness check against the CPU reference (untimed).
         // Looser tolerance than the per-kernel tests (1e-3/1e-4): floating-point
