@@ -240,7 +240,8 @@ metrics) and explain why it improved, or why it did not.
   (`attention_forward_qkv`, `include/pipeline.h`), `2` fused residual add + LayerNorm2,
   `3` reused intermediate buffers, `4` the forward pass replayed as a CUDA Graph.
   The `block_forward` target is built with `--default-stream per-thread` so that level 4 can
-  capture the kernel launches.
+  capture the kernel launches. Built without that flag, level 4 is not available and the default
+  level becomes 3.
 - **Measurements:** `scripts/bench.ps1` (Windows, Developer PowerShell for VS 2022) checks every
   test and pipeline level with `-DCHECK`, then times them without it and writes the medians to
   `results/<date-time>/summary.md`. The report is in `report/`.

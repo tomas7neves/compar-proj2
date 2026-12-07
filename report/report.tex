@@ -130,7 +130,8 @@ the gain is memory (7\,MB less than level 2), not time.
 \textbf{Level 4: CUDA Graph.} One forward pass is 13 operations (9 after the changes above), mostly short kernels, so
 launch overhead becomes visible once attention is fast. The pass is captured once into a CUDA Graph and replayed
 with one launch per pass. The fixed-signature launchers launch on the default stream, so the
-\texttt{block\_forward} target is built with \texttt{--default-stream per-thread}, whose stream can be captured;
+\texttt{block\_forward} target is built with \texttt{--default-stream per-thread}, whose stream can be captured
+(without the flag, level 4 is disabled and the default is level 3);
 cuBLAS gets the same stream and an explicit workspace. Before the first replay every intermediate buffer is
 cleared, so an operation missing from the graph would fail the comparison with the CPU. Result:
 0.400$\rightarrow$0.383\,ms ($-4.2\,\%$), about 2\,$\mu$s saved per launch.

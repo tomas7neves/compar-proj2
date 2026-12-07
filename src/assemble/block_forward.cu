@@ -45,7 +45,16 @@ static constexpr float EPS = 1e-5f;
 // which absorbs one-off costs such as cuBLAS initialization).
 static constexpr int GPU_REPS = 10;
 
+// Level 4 captures the kernel launches into a CUDA Graph, which only works
+// if they go to the per-thread default stream (CMakeLists.txt builds this
+// target with --default-stream per-thread, which defines the macro below).
+// Without it, the legacy default stream cannot be captured, so level 4 is
+// left out and the default becomes level 3.
+#ifdef CUDA_API_PER_THREAD_DEFAULT_STREAM
 static constexpr int PIPELINE_MAX = 4;
+#else
+static constexpr int PIPELINE_MAX = 3;
+#endif
 
 // cuBLAS workspace set explicitly so the GEMMs can be captured into a CUDA Graph.
 static constexpr std::size_t CUBLAS_WORKSPACE_BYTES = 32u << 20;
@@ -310,7 +319,11 @@ static void run_gpu(int version, int level, const Params &h, float *out) {
         CUDA_CHECK(cudaStreamBeginCapture(stream, cudaStreamCaptureModeGlobal));
         gpu_forward(version, level, cublas, d, b);
         CUDA_CHECK(cudaStreamEndCapture(stream, &graph));
+#if CUDART_VERSION >= 11040
         CUDA_CHECK(cudaGraphInstantiateWithFlags(&graph_exec, graph, 0));
+#else  // CUDA 11.0-11.3 (the 5-argument form was removed in CUDA 12)
+        CUDA_CHECK(cudaGraphInstantiate(&graph_exec, graph, nullptr, nullptr, 0));
+#endif
         // Clear every intermediate buffer first: if the graph missed an
         // operation, the final comparison with the CPU reference fails
         // instead of reusing the warm-up's values.
