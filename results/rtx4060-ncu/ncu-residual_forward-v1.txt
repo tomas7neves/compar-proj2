@@ -1,0 +1,132 @@
+﻿# ncu --set full -k regex:^residual_forward_kernel$ --launch-count 1 bin\Release\residual_forward_test.exe --gtest_filter=*V1  (report: ncu-residual_forward-v1.ncu-rep)
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+Note: Google Test filter = *V1
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ResidualForward
+[ RUN      ] ResidualForward.V1
+==PROF== Connected to process 18232 (D:\Hugo\compar-proj2\bin\Release\residual_forward_test.exe)
+==PROF== Profiling "residual_forward_kernel": 0%....50%....100% - 39 passes
+[residual_forward] PASS  (max abs diff = 0 at index 0, tol = 0.0001)
+version 1: 0.0303 ms/launch (avg over 100)
+[       OK ] ResidualForward.V1 (1772 ms)
+[----------] 1 test from ResidualForward (1772 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1772 ms total)
+[  PASSED  ] 1 test.
+==PROF== Disconnected from process 18232
+==PROF== Report: D:\Hugo\compar-proj2\results\rtx4060-ncu\ncu-residual_forward-v1.ncu-rep
+
+# Sections printed from the report (ncu 2024.3.2 stops with 'bad conversion' on SpeedOfLight, LaunchStats,
+# InstructionStats, SourceCounters and WorkloadDistribution under the pt-PT locale; those metrics are in the CSV below
+# and every section is in the .ncu-rep). Decimal commas below are the pt-PT locale.
+[18232] residual_forward_test.exe@127.0.0.1
+  residual_forward_kernel(float *, const float *, const float *, int) (4096, 1, 1)x(256, 1, 1), Context 1, Stream 7, Device 0, CC 8.9
+    Section: GPU Speed Of Light Roofline Chart
+    INF   The ratio of peak float (fp32) to double (fp64) performance on this device is 64:1. The kernel achieved       
+          close to 0% of this device's fp32 peak performance and 0% of its fp64 peak performance. See the Kernel        
+          Profiling Guide (https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#roofline) for more details  
+          on roofline analysis.                                                                                         
+
+    Section: Compute Workload Analysis
+    -------------------- ----------- ------------
+    Metric Name          Metric Unit Metric Value
+    -------------------- ----------- ------------
+    Executed Ipc Active   inst/cycle         0,36
+    Executed Ipc Elapsed  inst/cycle         0,35
+    Issue Slots Busy               %         9,12
+    Issued Ipc Active     inst/cycle         0,36
+    SM Busy                        %         9,12
+    -------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 95.48%                                                                                    
+          All compute pipelines are under-utilized. Either this workload is very small or it doesn't issue enough warps 
+          per scheduler. Check the Launch Statistics and Scheduler Statistics sections for further details.             
+
+    Section: Memory Workload Analysis
+    --------------------------- ----------- ------------
+    Metric Name                 Metric Unit Metric Value
+    --------------------------- ----------- ------------
+    Memory Throughput               Gbyte/s       244,68
+    Mem Busy                              %        29,04
+    Max Bandwidth                         %        92,89
+    L1/TEX Hit Rate                       %            0
+    L2 Compression Success Rate           %            0
+    L2 Compression Ratio                               0
+    L2 Hit Rate                           %        33,43
+    Mem Pipes Busy                        %        17,42
+    --------------------------- ----------- ------------
+
+    Section: Scheduler Statistics
+    ---------------------------- ----------- ------------
+    Metric Name                  Metric Unit Metric Value
+    ---------------------------- ----------- ------------
+    One or More Eligible                   %         9,06
+    Issued Warp Per Scheduler                        0,09
+    No Eligible                            %        90,94
+    Active Warps Per Scheduler          warp        10,33
+    Eligible Warps Per Scheduler        warp         0,11
+    ---------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 7.11%                                                                                     
+          Every scheduler is capable of issuing one instruction per cycle, but for this kernel each scheduler only      
+          issues an instruction every 11.0 cycles. This might leave hardware resources underutilized and may lead to    
+          less optimal performance. Out of the maximum of 12 warps per scheduler, this kernel allocates an average of   
+          10.33 active warps per scheduler, but only an average of 0.11 warps were eligible per cycle. Eligible warps   
+          are the subset of active warps that are ready to issue their next instruction. Every cycle with no eligible   
+          warp results in no instruction being issued and the issue slot remains unused. To increase the number of      
+          eligible warps, avoid possible load imbalances due to highly different execution durations per warp.          
+          Reducing stalls indicated on the Warp State Statistics and Source Counters sections can help, too.            
+
+    Section: Warp State Statistics
+    ---------------------------------------- ----------- ------------
+    Metric Name                              Metric Unit Metric Value
+    ---------------------------------------- ----------- ------------
+    Warp Cycles Per Issued Instruction             cycle       113,94
+    Warp Cycles Per Executed Instruction           cycle       115,00
+    Avg. Active Threads Per Warp                                   32
+    Avg. Not Predicated Off Threads Per Warp                       30
+    ---------------------------------------- ----------- ------------
+
+    OPT   Est. Speedup: 7.11%                                                                                           
+          On average, each warp of this kernel spends 103.3 cycles being stalled waiting for a scoreboard dependency on 
+          a L1TEX (local, global, surface, texture) operation. Find the instruction producing the data being waited     
+          upon to identify the culprit. To reduce the number of cycles waiting on L1TEX data accesses verify the        
+          memory access patterns are optimal for the target architecture, attempt to increase cache hit rates by        
+          increasing data locality (coalescing), or by changing the cache configuration. Consider moving frequently     
+          used data to shared memory. This stall type represents about 90.7% of the total average of 113.9 cycles       
+          between issuing two instructions.                                                                             
+    ----- --------------------------------------------------------------------------------------------------------------
+    INF   Check the Warp Stall Sampling (All Samples) table for the top stall locations in your source based on         
+          sampling data. The Kernel Profiling Guide                                                                     
+          (https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#metrics-reference) provides more details    
+          on each stall reason.                                                                                         
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           24
+    Block Limit Registers                 block           16
+    Block Limit Shared Mem                block           16
+    Block Limit Warps                     block            6
+    Theoretical Active Warps per SM        warp           48
+    Theoretical Occupancy                     %          100
+    Achieved Occupancy                        %        86,83
+    Achieved Active Warps Per SM           warp        41,68
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Speedup: 7.11%                                                                                           
+          The difference between calculated theoretical (100.0%) and measured achieved occupancy (86.8%) can be the     
+          result of warp scheduling overheads or workload imbalances during the kernel execution. Load imbalances can   
+          occur between warps within a block as well as across blocks of the same kernel. See the CUDA Best Practices   
+          Guide (https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#occupancy) for more details on     
+          optimizing occupancy.                                                                                         
+
+==WARNING== No metrics to show for section(s): SpeedOfLight_RooflineChart, MemoryWorkloadAnalysis_Tables. Use --print-details option to change the part of the section that should be shown.
+
+# GPU Speed Of Light and Launch Statistics metrics (raw, decimal point)
+"ID","Process ID","Process Name","Host Name","Kernel Name","Context","Stream","Block Size","Grid Size","Device","CC","dram__cycles_elapsed.avg.per_second","gpc__cycles_elapsed.avg.per_second","gpc__cycles_elapsed.max","gpu__compute_memory_throughput.avg.pct_of_peak_sustained_elapsed","gpu__time_duration.sum","l1tex__throughput.avg.pct_of_peak_sustained_active","launch__block_size","launch__registers_per_thread","launch__shared_mem_per_block_dynamic","launch__shared_mem_per_block_static","launch__thread_count","launch__waves_per_multiprocessor","lts__throughput.avg.pct_of_peak_sustained_elapsed","sm__throughput.avg.pct_of_peak_sustained_elapsed","sm__warps_active.avg.pct_of_peak_sustained_active"
+"","","","","","","","","","","","Ghz","Ghz","cycle","%","us","%","","register/thread","byte/block","byte/block","thread","","%","%","%"
+"0","18232","residual_forward_test.exe","127.0.0.1","residual_forward_kernel(float *, const float *, const float *, int)","1","7","(256, 1, 1)","(4096, 1, 1)","0","8.9","8.231343","1.827931","62707.000000","92.890129","34.304000","22.498618","256","16","0","0","1048576","28,44","38.728923","17.419039","86.827420"

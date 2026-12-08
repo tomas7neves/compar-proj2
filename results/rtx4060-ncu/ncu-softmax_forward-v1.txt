@@ -1,0 +1,143 @@
+﻿# ncu --set full -k regex:^softmax_forward_kernel$ --launch-count 1 bin\Release\softmax_forward_test.exe --gtest_filter=*V1  (report: ncu-softmax_forward-v1.ncu-rep)
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+Note: Google Test filter = *V1
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SoftmaxForward
+[ RUN      ] SoftmaxForward.V1
+==PROF== Connected to process 11840 (D:\Hugo\compar-proj2\bin\Release\softmax_forward_test.exe)
+==PROF== Profiling "softmax_forward_kernel": 0%....50%....100% - 38 passes
+[softmax_forward] PASS  (max abs diff = 1.49012e-08 at index 265501, tol = 0.001)
+version 1: 0.1190 ms/launch (avg over 50)
+[       OK ] SoftmaxForward.V1 (1365 ms)
+[----------] 1 test from SoftmaxForward (1365 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1365 ms total)
+[  PASSED  ] 1 test.
+==PROF== Disconnected from process 11840
+==PROF== Report: D:\Hugo\compar-proj2\results\rtx4060-ncu\ncu-softmax_forward-v1.ncu-rep
+
+# Sections printed from the report (ncu 2024.3.2 stops with 'bad conversion' on SpeedOfLight, LaunchStats,
+# InstructionStats, SourceCounters and WorkloadDistribution under the pt-PT locale; those metrics are in the CSV below
+# and every section is in the .ncu-rep). Decimal commas below are the pt-PT locale.
+[11840] softmax_forward_test.exe@127.0.0.1
+  softmax_forward_kernel(float *, const float *, int, int) (32, 1, 1)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.9
+    Section: GPU Speed Of Light Roofline Chart
+    INF   The ratio of peak float (fp32) to double (fp64) performance on this device is 64:1. The kernel achieved       
+          close to 1% of this device's fp32 peak performance and 0% of its fp64 peak performance. See the Kernel        
+          Profiling Guide (https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#roofline) for more details  
+          on roofline analysis.                                                                                         
+
+    Section: Compute Workload Analysis
+    -------------------- ----------- ------------
+    Metric Name          Metric Unit Metric Value
+    -------------------- ----------- ------------
+    Executed Ipc Active   inst/cycle         0,11
+    Executed Ipc Elapsed  inst/cycle         0,08
+    Issue Slots Busy               %         2,80
+    Issued Ipc Active     inst/cycle         0,11
+    SM Busy                        %         2,80
+    -------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 98.6%                                                                                     
+          All compute pipelines are under-utilized. Either this workload is very small or it doesn't issue enough warps 
+          per scheduler. Check the Launch Statistics and Scheduler Statistics sections for further details.             
+
+    Section: Memory Workload Analysis
+    --------------------------- ----------- ------------
+    Metric Name                 Metric Unit Metric Value
+    --------------------------- ----------- ------------
+    Memory Throughput               Gbyte/s        14,74
+    Mem Busy                              %        40,24
+    Max Bandwidth                         %        72,60
+    L1/TEX Hit Rate                       %        93,15
+    L2 Compression Success Rate           %            0
+    L2 Compression Ratio                               0
+    L2 Hit Rate                           %        94,24
+    Mem Pipes Busy                        %         3,56
+    --------------------------- ----------- ------------
+
+    Section: Memory Workload Analysis Tables
+    OPT   Est. Speedup: 57.12%                                                                                          
+          The memory access pattern for global loads from L1TEX might not be optimal. On average, only 4.0 of the 32    
+          bytes transmitted per sector are utilized by each thread. This could possibly be caused by a stride between   
+          threads. Check the Source Counters section for uncoalesced global loads.                                      
+    ----- --------------------------------------------------------------------------------------------------------------
+    OPT   Est. Speedup: 57.12%                                                                                          
+          The memory access pattern for global stores to L1TEX might not be optimal. On average, only 4.0 of the 32     
+          bytes transmitted per sector are utilized by each thread. This could possibly be caused by a stride between   
+          threads. Check the Source Counters section for uncoalesced global stores.                                     
+
+    Section: Scheduler Statistics
+    ---------------------------- ----------- ------------
+    Metric Name                  Metric Unit Metric Value
+    ---------------------------- ----------- ------------
+    One or More Eligible                   %         2,83
+    Issued Warp Per Scheduler                        0,03
+    No Eligible                            %        97,17
+    Active Warps Per Scheduler          warp         1,45
+    Eligible Warps Per Scheduler        warp         0,03
+    ---------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 27.4%                                                                                     
+          Every scheduler is capable of issuing one instruction per cycle, but for this kernel each scheduler only      
+          issues an instruction every 35.4 cycles. This might leave hardware resources underutilized and may lead to    
+          less optimal performance. Out of the maximum of 12 warps per scheduler, this kernel allocates an average of   
+          1.45 active warps per scheduler, but only an average of 0.03 warps were eligible per cycle. Eligible warps    
+          are the subset of active warps that are ready to issue their next instruction. Every cycle with no eligible   
+          warp results in no instruction being issued and the issue slot remains unused. To increase the number of      
+          eligible warps, reduce the time the active warps are stalled by inspecting the top stall reasons on the Warp  
+          State Statistics and Source Counters sections.                                                                
+
+    Section: Warp State Statistics
+    ---------------------------------------- ----------- ------------
+    Metric Name                              Metric Unit Metric Value
+    ---------------------------------------- ----------- ------------
+    Warp Cycles Per Issued Instruction             cycle        51,11
+    Warp Cycles Per Executed Instruction           cycle        51,17
+    Avg. Active Threads Per Warp                                   32
+    Avg. Not Predicated Off Threads Per Warp                    31,87
+    ---------------------------------------- ----------- ------------
+
+    OPT   Est. Speedup: 27.4%                                                                                           
+          On average, each warp of this kernel spends 46.1 cycles being stalled waiting for a scoreboard dependency on  
+          a L1TEX (local, global, surface, texture) operation. Find the instruction producing the data being waited     
+          upon to identify the culprit. To reduce the number of cycles waiting on L1TEX data accesses verify the        
+          memory access patterns are optimal for the target architecture, attempt to increase cache hit rates by        
+          increasing data locality (coalescing), or by changing the cache configuration. Consider moving frequently     
+          used data to shared memory. This stall type represents about 90.2% of the total average of 51.1 cycles        
+          between issuing two instructions.                                                                             
+    ----- --------------------------------------------------------------------------------------------------------------
+    INF   Check the Warp Stall Sampling (All Samples) table for the top stall locations in your source based on         
+          sampling data. The Kernel Profiling Guide                                                                     
+          (https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#metrics-reference) provides more details    
+          on each stall reason.                                                                                         
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           24
+    Block Limit Registers                 block           12
+    Block Limit Shared Mem                block           32
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           48
+    Theoretical Occupancy                     %          100
+    Achieved Occupancy                        %        11,95
+    Achieved Active Warps Per SM           warp         5,73
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Speedup: 27.4%                                                                                           
+          The difference between calculated theoretical (100.0%) and measured achieved occupancy (11.9%) can be the     
+          result of warp scheduling overheads or workload imbalances during the kernel execution. Load imbalances can   
+          occur between warps within a block as well as across blocks of the same kernel. See the CUDA Best Practices   
+          Guide (https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#occupancy) for more details on     
+          optimizing occupancy.                                                                                         
+
+==WARNING== No metrics to show for section(s): SpeedOfLight_RooflineChart, MemoryWorkloadAnalysis_Tables. Use --print-details option to change the part of the section that should be shown.
+
+# GPU Speed Of Light and Launch Statistics metrics (raw, decimal point)
+"ID","Process ID","Process Name","Host Name","Kernel Name","Context","Stream","Block Size","Grid Size","Device","CC","dram__cycles_elapsed.avg.per_second","gpc__cycles_elapsed.avg.per_second","gpc__cycles_elapsed.max","gpu__compute_memory_throughput.avg.pct_of_peak_sustained_elapsed","gpu__time_duration.sum","l1tex__throughput.avg.pct_of_peak_sustained_active","launch__block_size","launch__registers_per_thread","launch__shared_mem_per_block_dynamic","launch__shared_mem_per_block_static","launch__thread_count","launch__waves_per_multiprocessor","lts__throughput.avg.pct_of_peak_sustained_elapsed","sm__throughput.avg.pct_of_peak_sustained_elapsed","sm__warps_active.avg.pct_of_peak_sustained_active"
+"","","","","","","","","","","","Ghz","Ghz","cycle","%","us","%","","register/thread","byte/block","byte/block","thread","","%","%","%"
+"0","11840","softmax_forward_test.exe","127.0.0.1","softmax_forward_kernel(float *, const float *, int, int)","1","7","(128, 1, 1)","(32, 1, 1)","0","8.9","8.239883","1.829550","279211.000000","72.598803","152.608000","65.283001","128","40","0","0","4096","0,11","72.598803","3.563210","11.946891"
