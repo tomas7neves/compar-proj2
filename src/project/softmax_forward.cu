@@ -7,6 +7,7 @@
 #include <cstdlib>
 #include <iostream>
 #include "project.h"
+#include "block_size.h"
 #include "block_reduce.cuh"
 
 
@@ -68,13 +69,13 @@ __global__ static void softmax_forward_kernel2(float* out, const float* inp, int
 void softmax_forward(const int version, float* d_out, const float* d_inp, const int rows, const int C) {
     switch (version) {
         case 1: {
-            int block = 128;
+            const int block = tuned_block(128);
             int grid = (rows + block - 1) / block;
             softmax_forward_kernel<<<grid, block>>>(d_out, d_inp, rows, C);
             break;
         }
         case 2: {
-            constexpr int block = 128;  // TODO: test with other values (multiple of 32)
+            const int block = tuned_block(128);  // multiple of 32; COMPAR_BLOCK overrides it (scripts/block_sweep.py)
             softmax_forward_kernel2<<<rows, block>>>(d_out, d_inp, rows, C);
             break;
         }

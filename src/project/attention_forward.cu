@@ -14,6 +14,7 @@
 #include <cstdlib>
 #include <iostream>
 #include "project.h"
+#include "block_size.h"
 #include "pipeline.h"
 #include "block_reduce.cuh"
 
@@ -195,7 +196,7 @@ static void launch_attention(const int version, float* d_out, const float* d_q, 
                 std::exit(1);
             }
             const int total = B * NH * T;
-            const int block = 128;  // TODO: test with other values
+            const int block = tuned_block(128);  // COMPAR_BLOCK overrides it (scripts/block_sweep.py)
             int grid = (total + block - 1) / block;
             attention_forward_kernel<<<grid, block>>>(d_out, d_q, d_k, d_v, B, T, NH, HS, ld);
             break;

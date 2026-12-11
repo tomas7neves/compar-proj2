@@ -4,6 +4,7 @@
 #include <cstdlib>
 #include <iostream>
 #include "project.h"
+#include "block_size.h"
 
 __global__ static void gelu_forward_kernel(float* out, const float* inp, int N) {
     int i = blockIdx.x * blockDim.x + threadIdx.x;
@@ -44,7 +45,7 @@ static bool aligned16(const void* p) {
 }
 
 void gelu_forward(const int version, float* d_out, const float* d_inp, const int N) {
-    constexpr int block = 256; // TODO: test with other values
+    const int block = tuned_block(256);  // COMPAR_BLOCK overrides it (scripts/block_sweep.py)
     const int grid = (N + block - 1) / block;
 
     switch (version) {
