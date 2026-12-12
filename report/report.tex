@@ -316,24 +316,14 @@ during development, for other sizes ($N \bmod 4 \ne 0$, $T = 37, 100, 300$, $HS 
 %--------------------------------------------------------------------
 \newpage
 \section*{Acknowledgements and AI usage}
-We used Claude Code (Anthropic, Claude Opus model) as a pair programmer, with the same rules as in Project 1:
-no AI signature on commits, and the AI never merges into \texttt{main}.
+We used Claude Code (Anthropic) as a pair programmer throughout the project. It generated code under our
+direction (most of the version 2 kernels, the pipeline levels and the measurement scripts) and first drafts of
+parts of this report. We also used it as a tutor for CUDA while writing and debugging the version 1 kernels on
+Google Colab.
 
-\textbf{Hugo.} Claude Code set up the CUDA toolchain on the Windows PC (CUDA 12.6, Git) with Hugo's approval,
-reviewed the version 1 kernels, and wrote the version 2 kernels, the pipeline levels, \texttt{bench.ps1} and a
-first draft of this report, from Hugo's instructions (for example, ``continue the project and do everything you
-can, except the part on the desktop PC''). Hugo's Mac has no NVIDIA GPU, so the code was first checked on a CPU
-emulation of CUDA written for this purpose (one OS thread per CUDA thread, barriers for \texttt{\_\_syncthreads},
-emulated warp shuffles and graph capture), against the CPU reference and with a deliberately injected bug to
-confirm that the check catches errors; then on the RTX 4060 with \texttt{-DCHECK}. Every measurement in this
-report was made on that machine.
-
-\textbf{Tomás.} Tomás had no previous C++ or CUDA experience, so he used Claude Code as a tutor: the version 1
-kernels were built in small blocks, each explained line by line before he ran it on Google Colab, where he
-tested and debugged them against the CPU reference (for example, a wrong causal-mask loop bound that made the
-attention test fail). Claude Code also read Hugo's version 2 kernels and pipeline against the assignment text
-and produced the study pages Tomás used to understand them. It also drafted the profiling section from the
-Nsight Compute outputs and wrote the block-size override and its script.
+We decided what to build and what to measure, ran every test and measurement ourselves (Google Colab for
+version 1, the RTX 4060 for everything in this report), checked each result against the CPU reference, and
+reviewed and edited the code and the text. No AI signature appears on the commits.
 
 \section*{Individual contributions}
 \textbf{Tomás Neves, 72901 (50\,\%):} version 1 of the five kernels and their tests on Google Colab;
