@@ -4,6 +4,7 @@
 #include "project.h"
 #include "rng.h"
 #include "reference.h"
+#include "cpu_time.h"
 
 static void softmax_forward_test(const int version) {
     constexpr int B = 8, T = 128, NH = 4; // matches the assignment's reference model (Section 4)
@@ -18,6 +19,7 @@ static void softmax_forward_test(const int version) {
     auto* h_ref = static_cast<float*>(std::malloc(N * sizeof(float)));
     fill_random(h_inp, N, -3.0f, 3.0f);
     softmax_forward_cpu(h_ref, h_inp, rows, C);
+    print_cpu_time([&] { softmax_forward_cpu(h_ref, h_inp, rows, C); });
 
     float *d_inp, *d_out;
     CUDA_CHECK(cudaMalloc(&d_inp, N * sizeof(float)));
@@ -57,3 +59,7 @@ TEST(SoftmaxForward, V2) {
     softmax_forward_test(version);
 }
 
+TEST(SoftmaxForward, V3) {
+    constexpr auto version = 3;
+    softmax_forward_test(version);
+}

@@ -9,7 +9,7 @@
 // project.h. Once you've implemented and validated your optimized kernels
 // individually, swap them in here by changing the version argument.
 //
-// Usage: block_forward [version] [gpu|cpu] [pipeline]
+// Usage: block_forward [version] [gpu|cpu] [pipeline] [streams]
 //   version  kernel version passed to every launcher (default 1)
 //   gpu      (default) time the GPU forward pass, then check its output
 //            against the CPU reference chain (the check is not timed)
@@ -21,14 +21,21 @@
 //              2  residual add + LayerNorm2 fused into one kernel
 //              3  intermediate buffers reused (smaller memory footprint)
 //              4  the whole forward pass replayed as one CUDA Graph
+//   streams  (gpu only, needs --default-stream per-thread) run that many
+//            independent forward passes at once, one host thread and one
+//            stream each, and report the throughput (see run_gpu_streams)
 
 #include <algorithm>
 #include <chrono>
+#include <condition_variable>
 #include <cstddef>
 #include <cstdio>
 #include <cstdlib>
 #include <iostream>
+#include <mutex>
 #include <string>
+#include <thread>
+#include <vector>
 #include "project.h"
 #include "reference.h"
 #include "rng.h"
@@ -368,6 +375,129 @@ static void run_gpu(int version, int level, const Params &h, float *out) {
 }
 
 // ----------------------------------------------------------------------
+// Concurrent forward passes on several streams (throughput)
+// ----------------------------------------------------------------------
+// One forward pass is a single chain of dependent operations, so its
+// operations cannot overlap with each other. Independent forward passes
+// (for example, different batches) can: here S host threads each run
+// STREAM_REPS forward passes with their own buffers, cuBLAS handle and
+// (with --default-stream per-thread) their own default stream, so the GPU
+// may overlap the kernels of different passes. The result is the wall
+// time per forward pass over all S x STREAM_REPS passes. Setup (buffers,
+// warm-up, graph capture) is done one thread at a time and is not timed.
+// Every pass's output is copied back and checked against the CPU.
+static constexpr int STREAM_REPS = 50;
+
+static void run_gpu_streams(int version, int level, int n_streams, const Params &h,
+                            std::vector<std::vector<float>> &outs) {
+    Params d{
+        to_device(h.x, ROWS * C),
+        to_device(h.ln1_w, C),
+        to_device(h.ln1_b, C),
+        to_device(h.qkv_w, 3 * C * C),
+        to_device(h.attn_proj_w, C * C),
+        to_device(h.ln2_w, C),
+        to_device(h.ln2_b, C),
+        to_device(h.ffn1_w, FFN * C),
+        to_device(h.ffn2_w, C * FFN)
+    };
+    outs.assign(n_streams, std::vector<float>(ROWS * C));
+    std::mutex setup_mutex, m;
+    std::condition_variable cv;
+    int ready = 0, finished = 0;
+    bool go = false, release = false;
+    std::vector<std::chrono::steady_clock::time_point> t_end(n_streams);
+
+    auto worker = [&](int s) {
+        const cudaStream_t stream = cudaStreamPerThread;  // this thread's own stream
+        GpuBuffers b;
+        float *cublas_ws;
+        cublasHandle_t cublas;
+        cudaGraph_t graph = nullptr;
+        cudaGraphExec_t graph_exec = nullptr;
+        {
+            std::lock_guard<std::mutex> lk(setup_mutex);
+            b = make_gpu_buffers(level);
+            cublas_ws = device_alloc(CUBLAS_WORKSPACE_BYTES / sizeof(float));
+            cublasCreate(&cublas);
+            cublasSetStream(cublas, stream);
+            cublasSetWorkspace(cublas, cublas_ws, CUBLAS_WORKSPACE_BYTES);
+            gpu_forward(version, level, cublas, d, b);
+            CUDA_CHECK(cudaStreamSynchronize(stream));
+            if (level >= 4) {
+                CUDA_CHECK(cudaStreamBeginCapture(stream, cudaStreamCaptureModeGlobal));
+                gpu_forward(version, level, cublas, d, b);
+                CUDA_CHECK(cudaStreamEndCapture(stream, &graph));
+#if CUDART_VERSION >= 11040
+                CUDA_CHECK(cudaGraphInstantiateWithFlags(&graph_exec, graph, 0));
+#else
+                CUDA_CHECK(cudaGraphInstantiate(&graph_exec, graph, nullptr, nullptr, 0));
+#endif
+                CUDA_CHECK(cudaGraphLaunch(graph_exec, stream));
+                CUDA_CHECK(cudaStreamSynchronize(stream));
+            }
+            // clear every buffer, so a pass that is missing work fails the check
+            for (int i = 0; i < b.n_owned; i++) {
+                CUDA_CHECK(cudaMemsetAsync(b.owned[i], 0, b.sizes[i] * sizeof(float), stream));
+            }
+            CUDA_CHECK(cudaStreamSynchronize(stream));
+        }
+        {
+            std::unique_lock<std::mutex> lk(m);
+            ready++;
+            cv.notify_all();
+            cv.wait(lk, [&] { return go; });
+        }
+        for (int i = 0; i < STREAM_REPS; i++) {
+            if (graph_exec) CUDA_CHECK(cudaGraphLaunch(graph_exec, stream));
+            else gpu_forward(version, level, cublas, d, b);
+        }
+        CUDA_CHECK(cudaStreamSynchronize(stream));
+        t_end[s] = std::chrono::steady_clock::now();
+        {
+            // wait for every thread to finish before any untimed copy-back
+            std::unique_lock<std::mutex> lk(m);
+            finished++;
+            cv.notify_all();
+            cv.wait(lk, [&] { return release; });
+        }
+        CUDA_CHECK(cudaMemcpy(outs[s].data(), b.resid2, ROWS * C * sizeof(float), cudaMemcpyDeviceToHost));
+        if (graph_exec) {
+            CUDA_CHECK(cudaGraphExecDestroy(graph_exec));
+            CUDA_CHECK(cudaGraphDestroy(graph));
+        }
+        cublasDestroy(cublas);
+        CUDA_CHECK(cudaFree(cublas_ws));
+        free_gpu_buffers(b);
+    };
+
+    std::vector<std::thread> threads;
+    for (int s = 0; s < n_streams; s++) threads.emplace_back(worker, s);
+    std::chrono::steady_clock::time_point t0;
+    {
+        std::unique_lock<std::mutex> lk(m);
+        cv.wait(lk, [&] { return ready == n_streams; });
+        t0 = std::chrono::steady_clock::now();
+        go = true;
+        cv.notify_all();
+        cv.wait(lk, [&] { return finished == n_streams; });
+        release = true;
+        cv.notify_all();
+    }
+    for (auto &t: threads) t.join();
+    const auto t1 = *std::max_element(t_end.begin(), t_end.end());
+    const double ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
+    printf("GPU (version %d, pipeline %d, %d streams): %.4f ms/forward pass (wall time over %d x %d passes)\n",
+           version, level, n_streams, ms / (n_streams * STREAM_REPS), n_streams, STREAM_REPS);
+
+    float *params[] = {
+        d.x, d.ln1_w, d.ln1_b, d.qkv_w, d.attn_proj_w,
+        d.ln2_w, d.ln2_b, d.ffn1_w, d.ffn2_w
+    };
+    for (float *p: params) CUDA_CHECK(cudaFree(p));
+}
+
+// ----------------------------------------------------------------------
 // CPU reference chain: same ops, same order, same weights (reference.h),
 // used both as the correctness oracle for the GPU pipeline and as the
 // CPU baseline. Result written to `out` (ROWS*C floats).
@@ -410,18 +540,26 @@ static void cpu_forward(const Params &h, float *out) {
 }
 
 static void usage(const char *prog) {
-    std::cerr << "Usage: " << prog << " [version] [gpu|cpu] [pipeline 0-" << PIPELINE_MAX << "]" << std::endl;
+    std::cerr << "Usage: " << prog << " [version] [gpu|cpu] [pipeline 0-" << PIPELINE_MAX << "] [streams]" << std::endl;
     std::exit(1);
 }
 
 int main(int argc, char **argv) {
-    if (argc > 4) usage(argv[0]);
+    if (argc > 5) usage(argv[0]);
     const int version = (argc > 1) ? std::stoi(argv[1]) : 1;
     std::string device = (argc > 2) ? argv[2] : "gpu";
     std::transform(device.begin(), device.end(), device.begin(), ::tolower);
     if (device != "gpu" && device != "cpu") usage(argv[0]);
     const int level = (argc > 3) ? std::stoi(argv[3]) : PIPELINE_MAX;
     if (level < 0 || level > PIPELINE_MAX) usage(argv[0]);
+    const int n_streams = (argc > 4) ? std::stoi(argv[4]) : 0;  // 0: the single-pass timing
+    if (n_streams < 0 || n_streams > 16 || (n_streams > 0 && device != "gpu")) usage(argv[0]);
+#ifndef CUDA_API_PER_THREAD_DEFAULT_STREAM
+    if (n_streams > 0) {
+        std::cerr << "streams needs a build with --default-stream per-thread" << std::endl;
+        std::exit(1);
+    }
+#endif
 
     // Keep the pipeline inputs reproducible; the fixed seed is intentional.
     std::srand(1234); // NOLINT(cert-msc51-cpp)
@@ -435,6 +573,14 @@ int main(int argc, char **argv) {
         auto t1 = std::chrono::steady_clock::now();
         double ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
         printf("CPU: %.4f ms/forward pass\n", ms);
+    }
+    else if (n_streams > 0) {
+        std::vector<std::vector<float>> outs;
+        run_gpu_streams(version, level, n_streams, h, outs);
+        cpu_forward(h, ref_out);
+        for (int s = 0; s < n_streams; s++) {
+            ok &= check_tensor(outs[s].data(), ref_out, ROWS * C, 2e-2f, "block_forward (streams)");
+        }
     }
     else {
         float *gpu_out = host_alloc(ROWS * C);

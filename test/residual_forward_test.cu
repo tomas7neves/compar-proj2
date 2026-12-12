@@ -4,6 +4,7 @@
 #include "project.h"
 #include "rng.h"
 #include "reference.h"
+#include "cpu_time.h"
 
 static void residual_forward_test(const int version) {
     constexpr int N = 1 << 20;
@@ -17,6 +18,7 @@ static void residual_forward_test(const int version) {
     fill_random(h_a, N, -2.0f, 2.0f);
     fill_random(h_b, N, -2.0f, 2.0f);
     residual_forward_cpu(h_ref, h_a, h_b, N);
+    print_cpu_time([&] { residual_forward_cpu(h_ref, h_a, h_b, N); });
 
     float *d_a, *d_b, *d_out;
     CUDA_CHECK(cudaMalloc(&d_a, N * sizeof(float)));

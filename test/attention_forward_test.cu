@@ -4,6 +4,7 @@
 #include "project.h"
 #include "rng.h"
 #include "reference.h"
+#include "cpu_time.h"
 
 static void attention_forward_test(const int version) {
     constexpr int B = 8;
@@ -24,6 +25,7 @@ static void attention_forward_test(const int version) {
     fill_random(h_k, N, -1.0f, 1.0f);
     fill_random(h_v, N, -1.0f, 1.0f);
     attention_forward_cpu(h_ref, h_q, h_k, h_v, B, T, NH, HS);
+    print_cpu_time([&] { attention_forward_cpu(h_ref, h_q, h_k, h_v, B, T, NH, HS); });
 
     float *d_q, *d_k, *d_v, *d_out;
     CUDA_CHECK(cudaMalloc(&d_q, N * sizeof(float)));

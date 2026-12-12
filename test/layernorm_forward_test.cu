@@ -4,6 +4,7 @@
 #include "project.h"
 #include "rng.h"
 #include "reference.h"
+#include "cpu_time.h"
 
 static void layernorm_forward_test(const int version) {
     constexpr int B = 8, T = 128, C = 256; // matches the assignment's reference model (Section 4)
@@ -22,6 +23,7 @@ static void layernorm_forward_test(const int version) {
     fill_random(h_w, C, 0.5f, 1.5f);
     fill_random(h_b, C, -0.5f, 0.5f);
     layernorm_forward_cpu(h_ref, h_inp, h_w, h_b, rows, C, eps);
+    print_cpu_time([&] { layernorm_forward_cpu(h_ref, h_inp, h_w, h_b, rows, C, eps); });
 
     float *d_inp, *d_w, *d_b, *d_out;
     CUDA_CHECK(cudaMalloc(&d_inp, N * sizeof(float)));

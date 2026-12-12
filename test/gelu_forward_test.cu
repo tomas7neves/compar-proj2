@@ -6,6 +6,7 @@
 #include "project.h"
 #include "rng.h"
 #include "reference.h"
+#include "cpu_time.h"
 
 static void gelue_test(const int version) {
     constexpr int N = 1 << 20; // 1M elements; big enough that timing isn't launch-overhead-dominated
@@ -17,6 +18,7 @@ static void gelue_test(const int version) {
     auto* h_ref = static_cast<float*>(std::malloc(N * sizeof(float)));
     fill_random(h_inp, N, -3.0f, 3.0f);
     gelu_forward_cpu(h_ref, h_inp, N);
+    print_cpu_time([&] { gelu_forward_cpu(h_ref, h_inp, N); });
 
     float *d_inp, *d_out;
     CUDA_CHECK(cudaMalloc(&d_inp, N * sizeof(float)));
