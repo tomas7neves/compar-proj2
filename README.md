@@ -244,4 +244,37 @@ metrics) and explain why it improved, or why it did not.
   level becomes 3.
 - **Measurements:** `scripts/bench.ps1` (Windows, Developer PowerShell for VS 2022) checks every
   test and pipeline level with `-DCHECK`, then times them without it and writes the medians to
-  `results/<date-time>/summary.md`. The report is in `report/`.
+  `results/<date-time>/summary.md`.
+- **Streams:** `block_forward [version] gpu [pipeline] [S]`. With the fourth argument, `S` host threads
+  each run 50 independent forward passes on their own stream, and the program prints the wall time per
+  pass. Without it nothing changes.
+- **Softmax version 3:** the online, single-pass form (`softmax_forward_kernel3`, test `V3`). It is slower
+  than version 2 for rows of 128, so the pipeline keeps version 2.
+- **CPU reference times:** every test prints `cpu: X ms/call` for the reference of its kernel (`test/cpu_time.h`).
+- **Thread block sizes:** every launcher takes its block size from `tuned_block()`
+  (`src/project/block_size.h`): the size chosen for the kernel, or the `COMPAR_BLOCK` environment
+  variable when it is set (a multiple of 32 up to 1024). Attention version 2 has a fixed block of 8 warps.
+
+### Reproducing the measurements of the report
+
+Every number in the report was measured on one machine (GeForce RTX 4060, Ryzen 5 3600X, Windows 11,
+CUDA 12.6, MSVC 19.30; see `results/rtx4060-20261206-160700/hardware.txt`). Each results folder has a
+`README.md` with the date, the commit and the command.
+
+| report | results folder | how to repeat |
+|---|---|---|
+| Tables 1 and 5 (kernel and forward-pass times), correctness | `results/rtx4060-20261206-160700/` | Windows: `powershell -ExecutionPolicy Bypass -File scripts\bench.ps1`. Linux: `python3 scripts/bench.py` |
+| Table 1 (CPU column), Table 4 (streams), softmax version 3, load/store counters | `results/extras-20261212-133538/` | Windows: `powershell -ExecutionPolicy Bypass -File scripts\extras.ps1` |
+| Table 2 (Nsight Compute) | `results/rtx4060-ncu/` | `ncu --set full -k regex:^<kernel>$ --launch-count 1 <test> --gtest_filter=*V1` (and `*V2`); the command is the first line of each `.txt` |
+| Table 3 (thread block sizes) | `results/block-sweep/` | Windows: `scripts\block_sweep.ps1`. Linux: `python3 scripts/block_sweep.py` |
+
+The scripts first build with `-DCHECK` and stop if any test or pipeline level fails, then time 5
+interleaved rounds and write the medians to `summary.md`. Times change from run to run and from GPU to
+GPU (kernels under 0.03 ms vary by tens of percent), so a new run reproduces the correctness results
+and the ratios, and the absolute times only on the same hardware. `scripts/bench.py` was written
+after the measurements and has not been run on a GPU by us; the Windows scripts produced the results
+in this repository. The project was built and measured with CUDA 12.6 only.
+
+The report is `report/report.pdf` (source `report/report.tex`). It was compiled with the `acmart`
+class of TeX Live 2026 (v2.22): the `acmart.cls` in `report/` (v1.88) stops with a `hyperxmp` error
+on current TeX Live.
