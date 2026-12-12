@@ -1,0 +1,316 @@
+﻿Microsoft (R) Build Engine version 17.0.0+c9eb9dd64 for .NET Framework
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+  Checking Build System
+  Building Custom Rule D:/Hugo/compar-proj2/third_party/googletest/googletest/CMakeLists.txt
+  gtest-all.cc
+  gtest.vcxproj -> D:\Hugo\compar-proj2\build\lib\Release\gtest.lib
+  Building Custom Rule D:/Hugo/compar-proj2/third_party/googletest/googletest/CMakeLists.txt
+  gtest_main.cc
+  gtest_main.vcxproj -> D:\Hugo\compar-proj2\build\lib\Release\gtest_main.lib
+  Building Custom Rule D:/Hugo/compar-proj2/test/CMakeLists.txt
+  Compiling CUDA source file ..\..\test\attention_forward_test.cu...
+  
+  D:\Hugo\compar-proj2\build\test>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 -std=c++17 -Xcompiler="/EHsc -Ob2"   -DCHECK -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DCHECK -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdattention_forward_test.dir\Release\vc143.pdb" -o attention_forward_test.dir\Release\attention_forward_test.obj "D:\Hugo\compar-proj2\test\attention_forward_test.cu" 
+  attention_forward_test.cu
+  tmpxft_00003ed0_00000000-7_attention_forward_test.cudafe1.cpp
+  Compiling CUDA source file ..\..\src\project\attention_forward.cu...
+  
+  D:\Hugo\compar-proj2\build\test>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 -std=c++17 -Xcompiler="/EHsc -Ob2"   -DCHECK -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DCHECK -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdattention_forward_test.dir\Release\vc143.pdb" -o attention_forward_test.dir\Release\attention_forward.obj "D:\Hugo\compar-proj2\src\project\attention_forward.cu" 
+  attention_forward.cu
+  tmpxft_00006320_00000000-7_attention_forward.cudafe1.cpp
+  reference.cpp
+  rng.cpp
+  check_tensor.cpp
+  Generating Code...
+     Creating library D:/Hugo/compar-proj2/build/test/Release/attention_forward_test.lib and object D:/Hugo/compar-proj2/build/test/Release/attention_forward_test.exp
+LINK : warning LNK4098: defaultlib 'LIBCMT' conflicts with use of other libs; use /NODEFAULTLIB:library [D:\Hugo\compar-proj2\build\test\attention_forward_test.vcxproj]
+  attention_forward_test.vcxproj -> D:\Hugo\compar-proj2\bin\Release\attention_forward_test.exe
+  Building Custom Rule D:/Hugo/compar-proj2/test/CMakeLists.txt
+  Compiling CUDA source file ..\..\test\gelu_forward_test.cu...
+  
+  D:\Hugo\compar-proj2\build\test>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 -std=c++17 -Xcompiler="/EHsc -Ob2"   -DCHECK -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DCHECK -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdgelu_forward_test.dir\Release\vc143.pdb" -o gelu_forward_test.dir\Release\gelu_forward_test.obj "D:\Hugo\compar-proj2\test\gelu_forward_test.cu" 
+  gelu_forward_test.cu
+  tmpxft_00003f18_00000000-7_gelu_forward_test.cudafe1.cpp
+  Compiling CUDA source file ..\..\src\project\gelu_forward.cu...
+  
+  D:\Hugo\compar-proj2\build\test>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 -std=c++17 -Xcompiler="/EHsc -Ob2"   -DCHECK -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DCHECK -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdgelu_forward_test.dir\Release\vc143.pdb" -o gelu_forward_test.dir\Release\gelu_forward.obj "D:\Hugo\compar-proj2\src\project\gelu_forward.cu" 
+  gelu_forward.cu
+  tmpxft_00000c0c_00000000-7_gelu_forward.cudafe1.cpp
+  reference.cpp
+  rng.cpp
+  check_tensor.cpp
+  Generating Code...
+     Creating library D:/Hugo/compar-proj2/build/test/Release/gelu_forward_test.lib and object D:/Hugo/compar-proj2/build/test/Release/gelu_forward_test.exp
+LINK : warning LNK4098: defaultlib 'LIBCMT' conflicts with use of other libs; use /NODEFAULTLIB:library [D:\Hugo\compar-proj2\build\test\gelu_forward_test.vcxproj]
+  gelu_forward_test.vcxproj -> D:\Hugo\compar-proj2\bin\Release\gelu_forward_test.exe
+  Building Custom Rule D:/Hugo/compar-proj2/third_party/googletest/googlemock/CMakeLists.txt
+  gtest-all.cc
+  gmock-all.cc
+  Generating Code...
+  gmock.vcxproj -> D:\Hugo\compar-proj2\build\lib\Release\gmock.lib
+  Building Custom Rule D:/Hugo/compar-proj2/third_party/googletest/googlemock/CMakeLists.txt
+  gtest-all.cc
+  gmock-all.cc
+  gmock_main.cc
+  Generating Code...
+  gmock_main.vcxproj -> D:\Hugo\compar-proj2\build\lib\Release\gmock_main.lib
+  Building Custom Rule D:/Hugo/compar-proj2/test/CMakeLists.txt
+  Compiling CUDA source file ..\..\test\layernorm_forward_test.cu...
+  
+  D:\Hugo\compar-proj2\build\test>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 -std=c++17 -Xcompiler="/EHsc -Ob2"   -DCHECK -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DCHECK -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdlayernorm_forward_test.dir\Release\vc143.pdb" -o layernorm_forward_test.dir\Release\layernorm_forward_test.obj "D:\Hugo\compar-proj2\test\layernorm_forward_test.cu" 
+  layernorm_forward_test.cu
+  tmpxft_00004010_00000000-7_layernorm_forward_test.cudafe1.cpp
+  Compiling CUDA source file ..\..\src\project\layernorm_forward.cu...
+  
+  D:\Hugo\compar-proj2\build\test>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 -std=c++17 -Xcompiler="/EHsc -Ob2"   -DCHECK -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DCHECK -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdlayernorm_forward_test.dir\Release\vc143.pdb" -o layernorm_forward_test.dir\Release\layernorm_forward.obj "D:\Hugo\compar-proj2\src\project\layernorm_forward.cu" 
+  layernorm_forward.cu
+  tmpxft_00001de4_00000000-7_layernorm_forward.cudafe1.cpp
+  reference.cpp
+  rng.cpp
+  check_tensor.cpp
+  Generating Code...
+     Creating library D:/Hugo/compar-proj2/build/test/Release/layernorm_forward_test.lib and object D:/Hugo/compar-proj2/build/test/Release/layernorm_forward_test.exp
+LINK : warning LNK4098: defaultlib 'LIBCMT' conflicts with use of other libs; use /NODEFAULTLIB:library [D:\Hugo\compar-proj2\build\test\layernorm_forward_test.vcxproj]
+  layernorm_forward_test.vcxproj -> D:\Hugo\compar-proj2\bin\Release\layernorm_forward_test.exe
+  Building Custom Rule D:/Hugo/compar-proj2/test/CMakeLists.txt
+  Compiling CUDA source file ..\..\test\residual_forward_test.cu...
+  
+  D:\Hugo\compar-proj2\build\test>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 -std=c++17 -Xcompiler="/EHsc -Ob2"   -DCHECK -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DCHECK -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdresidual_forward_test.dir\Release\vc143.pdb" -o residual_forward_test.dir\Release\residual_forward_test.obj "D:\Hugo\compar-proj2\test\residual_forward_test.cu" 
+  residual_forward_test.cu
+  tmpxft_0000521c_00000000-7_residual_forward_test.cudafe1.cpp
+  Compiling CUDA source file ..\..\src\project\residual_forward.cu...
+  
+  D:\Hugo\compar-proj2\build\test>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 -std=c++17 -Xcompiler="/EHsc -Ob2"   -DCHECK -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DCHECK -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdresidual_forward_test.dir\Release\vc143.pdb" -o residual_forward_test.dir\Release\residual_forward.obj "D:\Hugo\compar-proj2\src\project\residual_forward.cu" 
+  residual_forward.cu
+  tmpxft_000003ac_00000000-7_residual_forward.cudafe1.cpp
+  reference.cpp
+  rng.cpp
+  check_tensor.cpp
+  Generating Code...
+     Creating library D:/Hugo/compar-proj2/build/test/Release/residual_forward_test.lib and object D:/Hugo/compar-proj2/build/test/Release/residual_forward_test.exp
+LINK : warning LNK4098: defaultlib 'LIBCMT' conflicts with use of other libs; use /NODEFAULTLIB:library [D:\Hugo\compar-proj2\build\test\residual_forward_test.vcxproj]
+  residual_forward_test.vcxproj -> D:\Hugo\compar-proj2\bin\Release\residual_forward_test.exe
+  Building Custom Rule D:/Hugo/compar-proj2/test/CMakeLists.txt
+  Compiling CUDA source file ..\..\test\softmax_forward_test.cu...
+  
+  D:\Hugo\compar-proj2\build\test>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 -std=c++17 -Xcompiler="/EHsc -Ob2"   -DCHECK -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DCHECK -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdsoftmax_forward_test.dir\Release\vc143.pdb" -o softmax_forward_test.dir\Release\softmax_forward_test.obj "D:\Hugo\compar-proj2\test\softmax_forward_test.cu" 
+  softmax_forward_test.cu
+  tmpxft_000048d4_00000000-7_softmax_forward_test.cudafe1.cpp
+  Compiling CUDA source file ..\..\src\project\softmax_forward.cu...
+  
+  D:\Hugo\compar-proj2\build\test>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 -std=c++17 -Xcompiler="/EHsc -Ob2"   -DCHECK -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DCHECK -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdsoftmax_forward_test.dir\Release\vc143.pdb" -o softmax_forward_test.dir\Release\softmax_forward.obj "D:\Hugo\compar-proj2\src\project\softmax_forward.cu" 
+  softmax_forward.cu
+  tmpxft_0000438c_00000000-7_softmax_forward.cudafe1.cpp
+  reference.cpp
+  rng.cpp
+  check_tensor.cpp
+  Generating Code...
+     Creating library D:/Hugo/compar-proj2/build/test/Release/softmax_forward_test.lib and object D:/Hugo/compar-proj2/build/test/Release/softmax_forward_test.exp
+LINK : warning LNK4098: defaultlib 'LIBCMT' conflicts with use of other libs; use /NODEFAULTLIB:library [D:\Hugo\compar-proj2\build\test\softmax_forward_test.vcxproj]
+  softmax_forward_test.vcxproj -> D:\Hugo\compar-proj2\bin\Release\softmax_forward_test.exe
+  Building Custom Rule D:/Hugo/compar-proj2/CMakeLists.txt
+Microsoft (R) Build Engine version 17.0.0+c9eb9dd64 for .NET Framework
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+  Building Custom Rule D:/Hugo/compar-proj2/CMakeLists.txt
+  Compiling CUDA source file ..\src\assemble\block_forward.cu...
+  
+  D:\Hugo\compar-proj2\build>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 --default-stream=per-thread -std=c++14 -Xcompiler="/EHsc -Ob2"   -DCHECK -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DCHECK -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdblock_forward.dir\Release\vc143.pdb" -o block_forward.dir\Release\block_forward.obj "D:\Hugo\compar-proj2\src\assemble\block_forward.cu" 
+  block_forward.cu
+  tmpxft_00003e7c_00000000-7_block_forward.cudafe1.cpp
+  Compiling CUDA source file ..\src\assemble\linear_forward.cu...
+  
+  D:\Hugo\compar-proj2\build>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 --default-stream=per-thread -std=c++14 -Xcompiler="/EHsc -Ob2"   -DCHECK -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DCHECK -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdblock_forward.dir\Release\vc143.pdb" -o block_forward.dir\Release\linear_forward.obj "D:\Hugo\compar-proj2\src\assemble\linear_forward.cu" 
+  linear_forward.cu
+  tmpxft_000013fc_00000000-7_linear_forward.cudafe1.cpp
+  Compiling CUDA source file ..\src\project\gelu_forward.cu...
+  
+  D:\Hugo\compar-proj2\build>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 --default-stream=per-thread -std=c++14 -Xcompiler="/EHsc -Ob2"   -DCHECK -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DCHECK -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdblock_forward.dir\Release\vc143.pdb" -o block_forward.dir\Release\gelu_forward.obj "D:\Hugo\compar-proj2\src\project\gelu_forward.cu" 
+  gelu_forward.cu
+  tmpxft_000043b0_00000000-7_gelu_forward.cudafe1.cpp
+  Compiling CUDA source file ..\src\project\residual_forward.cu...
+  
+  D:\Hugo\compar-proj2\build>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 --default-stream=per-thread -std=c++14 -Xcompiler="/EHsc -Ob2"   -DCHECK -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DCHECK -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdblock_forward.dir\Release\vc143.pdb" -o block_forward.dir\Release\residual_forward.obj "D:\Hugo\compar-proj2\src\project\residual_forward.cu" 
+  residual_forward.cu
+  tmpxft_00000278_00000000-7_residual_forward.cudafe1.cpp
+  Compiling CUDA source file ..\src\project\layernorm_forward.cu...
+  
+  D:\Hugo\compar-proj2\build>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 --default-stream=per-thread -std=c++14 -Xcompiler="/EHsc -Ob2"   -DCHECK -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DCHECK -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdblock_forward.dir\Release\vc143.pdb" -o block_forward.dir\Release\layernorm_forward.obj "D:\Hugo\compar-proj2\src\project\layernorm_forward.cu" 
+  layernorm_forward.cu
+  tmpxft_00000e98_00000000-7_layernorm_forward.cudafe1.cpp
+  Compiling CUDA source file ..\src\project\softmax_forward.cu...
+  
+  D:\Hugo\compar-proj2\build>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 --default-stream=per-thread -std=c++14 -Xcompiler="/EHsc -Ob2"   -DCHECK -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DCHECK -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdblock_forward.dir\Release\vc143.pdb" -o block_forward.dir\Release\softmax_forward.obj "D:\Hugo\compar-proj2\src\project\softmax_forward.cu" 
+  softmax_forward.cu
+  tmpxft_00005e04_00000000-7_softmax_forward.cudafe1.cpp
+  Compiling CUDA source file ..\src\project\attention_forward.cu...
+  
+  D:\Hugo\compar-proj2\build>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 --default-stream=per-thread -std=c++14 -Xcompiler="/EHsc -Ob2"   -DCHECK -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DCHECK -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdblock_forward.dir\Release\vc143.pdb" -o block_forward.dir\Release\attention_forward.obj "D:\Hugo\compar-proj2\src\project\attention_forward.cu" 
+  attention_forward.cu
+  tmpxft_0000169c_00000000-7_attention_forward.cudafe1.cpp
+  reference.cpp
+  rng.cpp
+  check_tensor.cpp
+  Generating Code...
+     Creating library D:/Hugo/compar-proj2/build/Release/block_forward.lib and object D:/Hugo/compar-proj2/build/Release/block_forward.exp
+LINK : warning LNK4098: defaultlib 'LIBCMT' conflicts with use of other libs; use /NODEFAULTLIB:library [D:\Hugo\compar-proj2\build\block_forward.vcxproj]
+  block_forward.vcxproj -> D:\Hugo\compar-proj2\bin\Release\block_forward.exe
+Microsoft (R) Build Engine version 17.0.0+c9eb9dd64 for .NET Framework
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+  Checking Build System
+  Building Custom Rule D:/Hugo/compar-proj2/third_party/googletest/googletest/CMakeLists.txt
+  gtest-all.cc
+  gtest.vcxproj -> D:\Hugo\compar-proj2\build\lib\Release\gtest.lib
+  Building Custom Rule D:/Hugo/compar-proj2/third_party/googletest/googletest/CMakeLists.txt
+  gtest_main.cc
+  gtest_main.vcxproj -> D:\Hugo\compar-proj2\build\lib\Release\gtest_main.lib
+  Building Custom Rule D:/Hugo/compar-proj2/test/CMakeLists.txt
+  Compiling CUDA source file ..\..\test\attention_forward_test.cu...
+  
+  D:\Hugo\compar-proj2\build\test>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 -std=c++17 -Xcompiler="/EHsc -Ob2"   -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdattention_forward_test.dir\Release\vc143.pdb" -o attention_forward_test.dir\Release\attention_forward_test.obj "D:\Hugo\compar-proj2\test\attention_forward_test.cu" 
+  attention_forward_test.cu
+  tmpxft_000060ac_00000000-7_attention_forward_test.cudafe1.cpp
+  Compiling CUDA source file ..\..\src\project\attention_forward.cu...
+  
+  D:\Hugo\compar-proj2\build\test>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 -std=c++17 -Xcompiler="/EHsc -Ob2"   -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdattention_forward_test.dir\Release\vc143.pdb" -o attention_forward_test.dir\Release\attention_forward.obj "D:\Hugo\compar-proj2\src\project\attention_forward.cu" 
+  attention_forward.cu
+  tmpxft_000019c0_00000000-7_attention_forward.cudafe1.cpp
+  reference.cpp
+  rng.cpp
+  check_tensor.cpp
+  Generating Code...
+     Creating library D:/Hugo/compar-proj2/build/test/Release/attention_forward_test.lib and object D:/Hugo/compar-proj2/build/test/Release/attention_forward_test.exp
+LINK : warning LNK4098: defaultlib 'LIBCMT' conflicts with use of other libs; use /NODEFAULTLIB:library [D:\Hugo\compar-proj2\build\test\attention_forward_test.vcxproj]
+  attention_forward_test.vcxproj -> D:\Hugo\compar-proj2\bin\Release\attention_forward_test.exe
+  Building Custom Rule D:/Hugo/compar-proj2/test/CMakeLists.txt
+  Compiling CUDA source file ..\..\test\gelu_forward_test.cu...
+  
+  D:\Hugo\compar-proj2\build\test>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 -std=c++17 -Xcompiler="/EHsc -Ob2"   -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdgelu_forward_test.dir\Release\vc143.pdb" -o gelu_forward_test.dir\Release\gelu_forward_test.obj "D:\Hugo\compar-proj2\test\gelu_forward_test.cu" 
+  gelu_forward_test.cu
+  tmpxft_000006d0_00000000-7_gelu_forward_test.cudafe1.cpp
+  Compiling CUDA source file ..\..\src\project\gelu_forward.cu...
+  
+  D:\Hugo\compar-proj2\build\test>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 -std=c++17 -Xcompiler="/EHsc -Ob2"   -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdgelu_forward_test.dir\Release\vc143.pdb" -o gelu_forward_test.dir\Release\gelu_forward.obj "D:\Hugo\compar-proj2\src\project\gelu_forward.cu" 
+  gelu_forward.cu
+  tmpxft_0000190c_00000000-7_gelu_forward.cudafe1.cpp
+  reference.cpp
+  rng.cpp
+  check_tensor.cpp
+  Generating Code...
+     Creating library D:/Hugo/compar-proj2/build/test/Release/gelu_forward_test.lib and object D:/Hugo/compar-proj2/build/test/Release/gelu_forward_test.exp
+LINK : warning LNK4098: defaultlib 'LIBCMT' conflicts with use of other libs; use /NODEFAULTLIB:library [D:\Hugo\compar-proj2\build\test\gelu_forward_test.vcxproj]
+  gelu_forward_test.vcxproj -> D:\Hugo\compar-proj2\bin\Release\gelu_forward_test.exe
+  Building Custom Rule D:/Hugo/compar-proj2/third_party/googletest/googlemock/CMakeLists.txt
+  gtest-all.cc
+  gmock-all.cc
+  Generating Code...
+  gmock.vcxproj -> D:\Hugo\compar-proj2\build\lib\Release\gmock.lib
+  Building Custom Rule D:/Hugo/compar-proj2/third_party/googletest/googlemock/CMakeLists.txt
+  gtest-all.cc
+  gmock-all.cc
+  gmock_main.cc
+  Generating Code...
+  gmock_main.vcxproj -> D:\Hugo\compar-proj2\build\lib\Release\gmock_main.lib
+  Building Custom Rule D:/Hugo/compar-proj2/test/CMakeLists.txt
+  Compiling CUDA source file ..\..\test\layernorm_forward_test.cu...
+  
+  D:\Hugo\compar-proj2\build\test>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 -std=c++17 -Xcompiler="/EHsc -Ob2"   -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdlayernorm_forward_test.dir\Release\vc143.pdb" -o layernorm_forward_test.dir\Release\layernorm_forward_test.obj "D:\Hugo\compar-proj2\test\layernorm_forward_test.cu" 
+  layernorm_forward_test.cu
+  tmpxft_0000479c_00000000-7_layernorm_forward_test.cudafe1.cpp
+  Compiling CUDA source file ..\..\src\project\layernorm_forward.cu...
+  
+  D:\Hugo\compar-proj2\build\test>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 -std=c++17 -Xcompiler="/EHsc -Ob2"   -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdlayernorm_forward_test.dir\Release\vc143.pdb" -o layernorm_forward_test.dir\Release\layernorm_forward.obj "D:\Hugo\compar-proj2\src\project\layernorm_forward.cu" 
+  layernorm_forward.cu
+  tmpxft_000015ec_00000000-7_layernorm_forward.cudafe1.cpp
+  reference.cpp
+  rng.cpp
+  check_tensor.cpp
+  Generating Code...
+     Creating library D:/Hugo/compar-proj2/build/test/Release/layernorm_forward_test.lib and object D:/Hugo/compar-proj2/build/test/Release/layernorm_forward_test.exp
+LINK : warning LNK4098: defaultlib 'LIBCMT' conflicts with use of other libs; use /NODEFAULTLIB:library [D:\Hugo\compar-proj2\build\test\layernorm_forward_test.vcxproj]
+  layernorm_forward_test.vcxproj -> D:\Hugo\compar-proj2\bin\Release\layernorm_forward_test.exe
+  Building Custom Rule D:/Hugo/compar-proj2/test/CMakeLists.txt
+  Compiling CUDA source file ..\..\test\residual_forward_test.cu...
+  
+  D:\Hugo\compar-proj2\build\test>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 -std=c++17 -Xcompiler="/EHsc -Ob2"   -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdresidual_forward_test.dir\Release\vc143.pdb" -o residual_forward_test.dir\Release\residual_forward_test.obj "D:\Hugo\compar-proj2\test\residual_forward_test.cu" 
+  residual_forward_test.cu
+  tmpxft_00004df4_00000000-7_residual_forward_test.cudafe1.cpp
+  Compiling CUDA source file ..\..\src\project\residual_forward.cu...
+  
+  D:\Hugo\compar-proj2\build\test>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 -std=c++17 -Xcompiler="/EHsc -Ob2"   -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdresidual_forward_test.dir\Release\vc143.pdb" -o residual_forward_test.dir\Release\residual_forward.obj "D:\Hugo\compar-proj2\src\project\residual_forward.cu" 
+  residual_forward.cu
+  tmpxft_00004ddc_00000000-7_residual_forward.cudafe1.cpp
+  reference.cpp
+  rng.cpp
+  check_tensor.cpp
+  Generating Code...
+     Creating library D:/Hugo/compar-proj2/build/test/Release/residual_forward_test.lib and object D:/Hugo/compar-proj2/build/test/Release/residual_forward_test.exp
+LINK : warning LNK4098: defaultlib 'LIBCMT' conflicts with use of other libs; use /NODEFAULTLIB:library [D:\Hugo\compar-proj2\build\test\residual_forward_test.vcxproj]
+  residual_forward_test.vcxproj -> D:\Hugo\compar-proj2\bin\Release\residual_forward_test.exe
+  Building Custom Rule D:/Hugo/compar-proj2/test/CMakeLists.txt
+  Compiling CUDA source file ..\..\test\softmax_forward_test.cu...
+  
+  D:\Hugo\compar-proj2\build\test>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 -std=c++17 -Xcompiler="/EHsc -Ob2"   -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdsoftmax_forward_test.dir\Release\vc143.pdb" -o softmax_forward_test.dir\Release\softmax_forward_test.obj "D:\Hugo\compar-proj2\test\softmax_forward_test.cu" 
+  softmax_forward_test.cu
+  tmpxft_000037ac_00000000-7_softmax_forward_test.cudafe1.cpp
+  Compiling CUDA source file ..\..\src\project\softmax_forward.cu...
+  
+  D:\Hugo\compar-proj2\build\test>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 -std=c++17 -Xcompiler="/EHsc -Ob2"   -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdsoftmax_forward_test.dir\Release\vc143.pdb" -o softmax_forward_test.dir\Release\softmax_forward.obj "D:\Hugo\compar-proj2\src\project\softmax_forward.cu" 
+  softmax_forward.cu
+  tmpxft_00004078_00000000-7_softmax_forward.cudafe1.cpp
+  reference.cpp
+  rng.cpp
+  check_tensor.cpp
+  Generating Code...
+     Creating library D:/Hugo/compar-proj2/build/test/Release/softmax_forward_test.lib and object D:/Hugo/compar-proj2/build/test/Release/softmax_forward_test.exp
+LINK : warning LNK4098: defaultlib 'LIBCMT' conflicts with use of other libs; use /NODEFAULTLIB:library [D:\Hugo\compar-proj2\build\test\softmax_forward_test.vcxproj]
+  softmax_forward_test.vcxproj -> D:\Hugo\compar-proj2\bin\Release\softmax_forward_test.exe
+  Building Custom Rule D:/Hugo/compar-proj2/CMakeLists.txt
+Microsoft (R) Build Engine version 17.0.0+c9eb9dd64 for .NET Framework
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+  Building Custom Rule D:/Hugo/compar-proj2/CMakeLists.txt
+  Compiling CUDA source file ..\src\assemble\block_forward.cu...
+  
+  D:\Hugo\compar-proj2\build>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 --default-stream=per-thread -std=c++14 -Xcompiler="/EHsc -Ob2"   -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdblock_forward.dir\Release\vc143.pdb" -o block_forward.dir\Release\block_forward.obj "D:\Hugo\compar-proj2\src\assemble\block_forward.cu" 
+  block_forward.cu
+  tmpxft_00004c64_00000000-7_block_forward.cudafe1.cpp
+  Compiling CUDA source file ..\src\assemble\linear_forward.cu...
+  
+  D:\Hugo\compar-proj2\build>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 --default-stream=per-thread -std=c++14 -Xcompiler="/EHsc -Ob2"   -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdblock_forward.dir\Release\vc143.pdb" -o block_forward.dir\Release\linear_forward.obj "D:\Hugo\compar-proj2\src\assemble\linear_forward.cu" 
+  linear_forward.cu
+  tmpxft_00002830_00000000-7_linear_forward.cudafe1.cpp
+  Compiling CUDA source file ..\src\project\gelu_forward.cu...
+  
+  D:\Hugo\compar-proj2\build>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 --default-stream=per-thread -std=c++14 -Xcompiler="/EHsc -Ob2"   -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdblock_forward.dir\Release\vc143.pdb" -o block_forward.dir\Release\gelu_forward.obj "D:\Hugo\compar-proj2\src\project\gelu_forward.cu" 
+  gelu_forward.cu
+  tmpxft_000039f0_00000000-7_gelu_forward.cudafe1.cpp
+  Compiling CUDA source file ..\src\project\residual_forward.cu...
+  
+  D:\Hugo\compar-proj2\build>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 --default-stream=per-thread -std=c++14 -Xcompiler="/EHsc -Ob2"   -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdblock_forward.dir\Release\vc143.pdb" -o block_forward.dir\Release\residual_forward.obj "D:\Hugo\compar-proj2\src\project\residual_forward.cu" 
+  residual_forward.cu
+  tmpxft_00004b84_00000000-7_residual_forward.cudafe1.cpp
+  Compiling CUDA source file ..\src\project\layernorm_forward.cu...
+  
+  D:\Hugo\compar-proj2\build>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 --default-stream=per-thread -std=c++14 -Xcompiler="/EHsc -Ob2"   -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdblock_forward.dir\Release\vc143.pdb" -o block_forward.dir\Release\layernorm_forward.obj "D:\Hugo\compar-proj2\src\project\layernorm_forward.cu" 
+  layernorm_forward.cu
+  tmpxft_000060d4_00000000-7_layernorm_forward.cudafe1.cpp
+  Compiling CUDA source file ..\src\project\softmax_forward.cu...
+  
+  D:\Hugo\compar-proj2\build>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 --default-stream=per-thread -std=c++14 -Xcompiler="/EHsc -Ob2"   -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdblock_forward.dir\Release\vc143.pdb" -o block_forward.dir\Release\softmax_forward.obj "D:\Hugo\compar-proj2\src\project\softmax_forward.cu" 
+  softmax_forward.cu
+  tmpxft_00004b3c_00000000-7_softmax_forward.cudafe1.cpp
+  Compiling CUDA source file ..\src\project\attention_forward.cu...
+  
+  D:\Hugo\compar-proj2\build>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin\nvcc.exe" -gencode=arch=compute_89,code=\"compute_89,compute_89\" -gencode=arch=compute_89,code=\"sm_89,compute_89\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.30.30705\bin\HostX64\x64" -x cu   -I"D:\Hugo\compar-proj2\include" -I"D:\Hugo\compar-proj2\third_party\googletest\googletest\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include"     --keep-dir x64\Release  -maxrregcount=0   --machine 64 --compile -cudart static -O3 --default-stream=per-thread -std=c++14 -Xcompiler="/EHsc -Ob2"   -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DWIN32 -D_WINDOWS -DNDEBUG -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MD /GR" -Xcompiler "/Fdblock_forward.dir\Release\vc143.pdb" -o block_forward.dir\Release\attention_forward.obj "D:\Hugo\compar-proj2\src\project\attention_forward.cu" 
+  attention_forward.cu
+  tmpxft_00006040_00000000-7_attention_forward.cudafe1.cpp
+  reference.cpp
+  rng.cpp
+  check_tensor.cpp
+  Generating Code...
+     Creating library D:/Hugo/compar-proj2/build/Release/block_forward.lib and object D:/Hugo/compar-proj2/build/Release/block_forward.exp
+LINK : warning LNK4098: defaultlib 'LIBCMT' conflicts with use of other libs; use /NODEFAULTLIB:library [D:\Hugo\compar-proj2\build\block_forward.vcxproj]
+  block_forward.vcxproj -> D:\Hugo\compar-proj2\bin\Release\block_forward.exe

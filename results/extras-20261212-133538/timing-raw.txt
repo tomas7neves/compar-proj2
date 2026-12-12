@@ -1,0 +1,955 @@
+﻿== gelu_forward
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from Gelu
+[ RUN      ] Gelu.V1
+cpu: 19.5062 ms/call (avg over 5)
+[gelu_forward] PASS  (max abs diff = 2.38419e-07 at index 211, tol = 0.001)
+version 1: 0.0189 ms/launch (avg over 100)
+[       OK ] Gelu.V1 (273 ms)
+[ RUN      ] Gelu.V2
+cpu: 19.5904 ms/call (avg over 5)
+[gelu_forward] PASS  (max abs diff = 2.38419e-07 at index 211, tol = 0.001)
+version 2: 0.0231 ms/launch (avg over 100)
+[       OK ] Gelu.V2 (139 ms)
+[----------] 2 tests from Gelu (412 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (412 ms total)
+[  PASSED  ] 2 tests.
+
+== residual_forward
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from ResidualForward
+[ RUN      ] ResidualForward.V1
+cpu: 0.1417 ms/call (avg over 5)
+[residual_forward] PASS  (max abs diff = 0 at index 0, tol = 0.0001)
+version 1: 0.0164 ms/launch (avg over 100)
+[       OK ] ResidualForward.V1 (137 ms)
+[ RUN      ] ResidualForward.V2
+cpu: 0.3713 ms/call (avg over 5)
+[residual_forward] PASS  (max abs diff = 0 at index 0, tol = 0.0001)
+version 2: 0.0142 ms/launch (avg over 100)
+[       OK ] ResidualForward.V2 (37 ms)
+[----------] 2 tests from ResidualForward (175 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (175 ms total)
+[  PASSED  ] 2 tests.
+
+== layernorm_forward
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from LayernormForward
+[ RUN      ] LayernormForward.V1
+cpu: 0.4780 ms/call (avg over 5)
+[layernorm_forward] PASS  (max abs diff = 7.15256e-07 at index 85728, tol = 0.001)
+version 1: 0.0708 ms/launch (avg over 100)
+[       OK ] LayernormForward.V1 (124 ms)
+[ RUN      ] LayernormForward.V2
+cpu: 0.4397 ms/call (avg over 5)
+[layernorm_forward] PASS  (max abs diff = 1.43051e-06 at index 91084, tol = 0.001)
+version 2: 0.0249 ms/launch (avg over 100)
+[       OK ] LayernormForward.V2 (11 ms)
+[----------] 2 tests from LayernormForward (135 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (135 ms total)
+[  PASSED  ] 2 tests.
+
+== softmax_forward
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from SoftmaxForward
+[ RUN      ] SoftmaxForward.V1
+cpu: 2.3798 ms/call (avg over 5)
+[softmax_forward] PASS  (max abs diff = 1.49012e-08 at index 265501, tol = 0.001)
+version 1: 0.1165 ms/launch (avg over 50)
+[       OK ] SoftmaxForward.V1 (137 ms)
+[ RUN      ] SoftmaxForward.V2
+cpu: 2.5177 ms/call (avg over 5)
+[softmax_forward] PASS  (max abs diff = 4.84288e-08 at index 451978, tol = 0.001)
+version 2: 0.0191 ms/launch (avg over 50)
+[       OK ] SoftmaxForward.V2 (26 ms)
+[ RUN      ] SoftmaxForward.V3
+cpu: 2.4032 ms/call (avg over 5)
+[softmax_forward] PASS  (max abs diff = 4.09782e-08 at index 451978, tol = 0.001)
+version 3: 0.0324 ms/launch (avg over 50)
+[       OK ] SoftmaxForward.V3 (26 ms)
+[----------] 3 tests from SoftmaxForward (189 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (189 ms total)
+[  PASSED  ] 3 tests.
+
+== attention_forward
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from AttentionForward
+[ RUN      ] AttentionForward.V1
+cpu: 18.9753 ms/call (avg over 5)
+[attention_forward] PASS  (max abs diff = 1.78814e-07 at index 34370, tol = 0.001)
+version 1: 3.1626 ms/launch (avg over 20)
+[       OK ] AttentionForward.V1 (294 ms)
+[ RUN      ] AttentionForward.V2
+cpu: 18.6856 ms/call (avg over 5)
+[attention_forward] PASS  (max abs diff = 1.78814e-07 at index 67295, tol = 0.001)
+version 2: 0.1225 ms/launch (avg over 20)
+[       OK ] AttentionForward.V2 (128 ms)
+[----------] 2 tests from AttentionForward (422 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (422 ms total)
+[  PASSED  ] 2 tests.
+
+== block_forward 1 gpu 4 1
+GPU (version 1, pipeline 4, 1 streams): 3.4457 ms/forward pass (wall time over 1 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+
+== block_forward 1 gpu 4 2
+GPU (version 1, pipeline 4, 2 streams): 1.9518 ms/forward pass (wall time over 2 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+
+== block_forward 1 gpu 4 4
+GPU (version 1, pipeline 4, 4 streams): 1.8369 ms/forward pass (wall time over 4 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+
+== block_forward 1 gpu 4 8
+GPU (version 1, pipeline 4, 8 streams): 1.8161 ms/forward pass (wall time over 8 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 3 1
+GPU (version 2, pipeline 3, 1 streams): 0.3692 ms/forward pass (wall time over 1 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 3 2
+GPU (version 2, pipeline 3, 2 streams): 0.3700 ms/forward pass (wall time over 2 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 3 4
+GPU (version 2, pipeline 3, 4 streams): 0.3792 ms/forward pass (wall time over 4 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 3 8
+GPU (version 2, pipeline 3, 8 streams): 0.3688 ms/forward pass (wall time over 8 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 4 1
+GPU (version 2, pipeline 4, 1 streams): 0.3624 ms/forward pass (wall time over 1 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 4 2
+GPU (version 2, pipeline 4, 2 streams): 0.3765 ms/forward pass (wall time over 2 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 4 4
+GPU (version 2, pipeline 4, 4 streams): 0.3598 ms/forward pass (wall time over 4 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 4 8
+GPU (version 2, pipeline 4, 8 streams): 0.3721 ms/forward pass (wall time over 8 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== gelu_forward
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from Gelu
+[ RUN      ] Gelu.V1
+cpu: 19.6782 ms/call (avg over 5)
+[gelu_forward] PASS  (max abs diff = 2.38419e-07 at index 211, tol = 0.001)
+version 1: 0.0177 ms/launch (avg over 100)
+[       OK ] Gelu.V1 (236 ms)
+[ RUN      ] Gelu.V2
+cpu: 19.2726 ms/call (avg over 5)
+[gelu_forward] PASS  (max abs diff = 2.38419e-07 at index 211, tol = 0.001)
+version 2: 0.0147 ms/launch (avg over 100)
+[       OK ] Gelu.V2 (136 ms)
+[----------] 2 tests from Gelu (373 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (373 ms total)
+[  PASSED  ] 2 tests.
+
+== residual_forward
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from ResidualForward
+[ RUN      ] ResidualForward.V1
+cpu: 0.1624 ms/call (avg over 5)
+[residual_forward] PASS  (max abs diff = 0 at index 0, tol = 0.0001)
+version 1: 0.0207 ms/launch (avg over 100)
+[       OK ] ResidualForward.V1 (142 ms)
+[ RUN      ] ResidualForward.V2
+cpu: 0.1342 ms/call (avg over 5)
+[residual_forward] PASS  (max abs diff = 0 at index 0, tol = 0.0001)
+version 2: 0.0211 ms/launch (avg over 100)
+[       OK ] ResidualForward.V2 (36 ms)
+[----------] 2 tests from ResidualForward (179 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (179 ms total)
+[  PASSED  ] 2 tests.
+
+== layernorm_forward
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from LayernormForward
+[ RUN      ] LayernormForward.V1
+cpu: 0.4345 ms/call (avg over 5)
+[layernorm_forward] PASS  (max abs diff = 7.15256e-07 at index 85728, tol = 0.001)
+version 1: 0.0588 ms/launch (avg over 100)
+[       OK ] LayernormForward.V1 (110 ms)
+[ RUN      ] LayernormForward.V2
+cpu: 0.4369 ms/call (avg over 5)
+[layernorm_forward] PASS  (max abs diff = 1.43051e-06 at index 91084, tol = 0.001)
+version 2: 0.0230 ms/launch (avg over 100)
+[       OK ] LayernormForward.V2 (10 ms)
+[----------] 2 tests from LayernormForward (121 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (121 ms total)
+[  PASSED  ] 2 tests.
+
+== softmax_forward
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from SoftmaxForward
+[ RUN      ] SoftmaxForward.V1
+cpu: 2.5311 ms/call (avg over 5)
+[softmax_forward] PASS  (max abs diff = 1.49012e-08 at index 265501, tol = 0.001)
+version 1: 0.1165 ms/launch (avg over 50)
+[       OK ] SoftmaxForward.V1 (135 ms)
+[ RUN      ] SoftmaxForward.V2
+cpu: 2.3876 ms/call (avg over 5)
+[softmax_forward] PASS  (max abs diff = 4.84288e-08 at index 451978, tol = 0.001)
+version 2: 0.0283 ms/launch (avg over 50)
+[       OK ] SoftmaxForward.V2 (26 ms)
+[ RUN      ] SoftmaxForward.V3
+cpu: 2.3958 ms/call (avg over 5)
+[softmax_forward] PASS  (max abs diff = 4.09782e-08 at index 451978, tol = 0.001)
+version 3: 0.0268 ms/launch (avg over 50)
+[       OK ] SoftmaxForward.V3 (25 ms)
+[----------] 3 tests from SoftmaxForward (187 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (187 ms total)
+[  PASSED  ] 3 tests.
+
+== attention_forward
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from AttentionForward
+[ RUN      ] AttentionForward.V1
+cpu: 18.8390 ms/call (avg over 5)
+[attention_forward] PASS  (max abs diff = 1.78814e-07 at index 34370, tol = 0.001)
+version 1: 3.0590 ms/launch (avg over 20)
+[       OK ] AttentionForward.V1 (294 ms)
+[ RUN      ] AttentionForward.V2
+cpu: 18.7667 ms/call (avg over 5)
+[attention_forward] PASS  (max abs diff = 1.78814e-07 at index 67295, tol = 0.001)
+version 2: 0.1217 ms/launch (avg over 20)
+[       OK ] AttentionForward.V2 (128 ms)
+[----------] 2 tests from AttentionForward (422 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (423 ms total)
+[  PASSED  ] 2 tests.
+
+== block_forward 1 gpu 4 1
+GPU (version 1, pipeline 4, 1 streams): 3.3509 ms/forward pass (wall time over 1 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+
+== block_forward 1 gpu 4 2
+GPU (version 1, pipeline 4, 2 streams): 1.9757 ms/forward pass (wall time over 2 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+
+== block_forward 1 gpu 4 4
+GPU (version 1, pipeline 4, 4 streams): 1.8996 ms/forward pass (wall time over 4 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+
+== block_forward 1 gpu 4 8
+GPU (version 1, pipeline 4, 8 streams): 1.8215 ms/forward pass (wall time over 8 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 3 1
+GPU (version 2, pipeline 3, 1 streams): 0.3685 ms/forward pass (wall time over 1 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 3 2
+GPU (version 2, pipeline 3, 2 streams): 0.3669 ms/forward pass (wall time over 2 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 3 4
+GPU (version 2, pipeline 3, 4 streams): 0.3771 ms/forward pass (wall time over 4 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 3 8
+GPU (version 2, pipeline 3, 8 streams): 0.3761 ms/forward pass (wall time over 8 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 4 1
+GPU (version 2, pipeline 4, 1 streams): 0.3540 ms/forward pass (wall time over 1 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 4 2
+GPU (version 2, pipeline 4, 2 streams): 0.3548 ms/forward pass (wall time over 2 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 4 4
+GPU (version 2, pipeline 4, 4 streams): 0.3779 ms/forward pass (wall time over 4 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 4 8
+GPU (version 2, pipeline 4, 8 streams): 0.3616 ms/forward pass (wall time over 8 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== gelu_forward
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from Gelu
+[ RUN      ] Gelu.V1
+cpu: 19.7778 ms/call (avg over 5)
+[gelu_forward] PASS  (max abs diff = 2.38419e-07 at index 211, tol = 0.001)
+version 1: 0.0213 ms/launch (avg over 100)
+[       OK ] Gelu.V1 (243 ms)
+[ RUN      ] Gelu.V2
+cpu: 19.5005 ms/call (avg over 5)
+[gelu_forward] PASS  (max abs diff = 2.38419e-07 at index 211, tol = 0.001)
+version 2: 0.0217 ms/launch (avg over 100)
+[       OK ] Gelu.V2 (138 ms)
+[----------] 2 tests from Gelu (382 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (382 ms total)
+[  PASSED  ] 2 tests.
+
+== residual_forward
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from ResidualForward
+[ RUN      ] ResidualForward.V1
+cpu: 0.1903 ms/call (avg over 5)
+[residual_forward] PASS  (max abs diff = 0 at index 0, tol = 0.0001)
+version 1: 0.0234 ms/launch (avg over 100)
+[       OK ] ResidualForward.V1 (145 ms)
+[ RUN      ] ResidualForward.V2
+cpu: 0.1389 ms/call (avg over 5)
+[residual_forward] PASS  (max abs diff = 0 at index 0, tol = 0.0001)
+version 2: 0.0214 ms/launch (avg over 100)
+[       OK ] ResidualForward.V2 (36 ms)
+[----------] 2 tests from ResidualForward (182 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (182 ms total)
+[  PASSED  ] 2 tests.
+
+== layernorm_forward
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from LayernormForward
+[ RUN      ] LayernormForward.V1
+cpu: 0.4376 ms/call (avg over 5)
+[layernorm_forward] PASS  (max abs diff = 7.15256e-07 at index 85728, tol = 0.001)
+version 1: 0.0587 ms/launch (avg over 100)
+[       OK ] LayernormForward.V1 (111 ms)
+[ RUN      ] LayernormForward.V2
+cpu: 0.4350 ms/call (avg over 5)
+[layernorm_forward] PASS  (max abs diff = 1.43051e-06 at index 91084, tol = 0.001)
+version 2: 0.0142 ms/launch (avg over 100)
+[       OK ] LayernormForward.V2 (9 ms)
+[----------] 2 tests from LayernormForward (121 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (121 ms total)
+[  PASSED  ] 2 tests.
+
+== softmax_forward
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from SoftmaxForward
+[ RUN      ] SoftmaxForward.V1
+cpu: 2.3766 ms/call (avg over 5)
+[softmax_forward] PASS  (max abs diff = 1.49012e-08 at index 265501, tol = 0.001)
+version 1: 0.1059 ms/launch (avg over 50)
+[       OK ] SoftmaxForward.V1 (134 ms)
+[ RUN      ] SoftmaxForward.V2
+cpu: 2.3755 ms/call (avg over 5)
+[softmax_forward] PASS  (max abs diff = 4.84288e-08 at index 451978, tol = 0.001)
+version 2: 0.0274 ms/launch (avg over 50)
+[       OK ] SoftmaxForward.V2 (25 ms)
+[ RUN      ] SoftmaxForward.V3
+cpu: 2.3847 ms/call (avg over 5)
+[softmax_forward] PASS  (max abs diff = 4.09782e-08 at index 451978, tol = 0.001)
+version 3: 0.0284 ms/launch (avg over 50)
+[       OK ] SoftmaxForward.V3 (26 ms)
+[----------] 3 tests from SoftmaxForward (186 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (186 ms total)
+[  PASSED  ] 3 tests.
+
+== attention_forward
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from AttentionForward
+[ RUN      ] AttentionForward.V1
+cpu: 18.8655 ms/call (avg over 5)
+[attention_forward] PASS  (max abs diff = 1.78814e-07 at index 34370, tol = 0.001)
+version 1: 3.1825 ms/launch (avg over 20)
+[       OK ] AttentionForward.V1 (298 ms)
+[ RUN      ] AttentionForward.V2
+cpu: 18.8780 ms/call (avg over 5)
+[attention_forward] PASS  (max abs diff = 1.78814e-07 at index 67295, tol = 0.001)
+version 2: 0.1224 ms/launch (avg over 20)
+[       OK ] AttentionForward.V2 (128 ms)
+[----------] 2 tests from AttentionForward (427 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (427 ms total)
+[  PASSED  ] 2 tests.
+
+== block_forward 1 gpu 4 1
+GPU (version 1, pipeline 4, 1 streams): 3.2880 ms/forward pass (wall time over 1 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+
+== block_forward 1 gpu 4 2
+GPU (version 1, pipeline 4, 2 streams): 1.9297 ms/forward pass (wall time over 2 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+
+== block_forward 1 gpu 4 4
+GPU (version 1, pipeline 4, 4 streams): 1.9100 ms/forward pass (wall time over 4 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+
+== block_forward 1 gpu 4 8
+GPU (version 1, pipeline 4, 8 streams): 1.8312 ms/forward pass (wall time over 8 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 3 1
+GPU (version 2, pipeline 3, 1 streams): 0.3687 ms/forward pass (wall time over 1 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 3 2
+GPU (version 2, pipeline 3, 2 streams): 0.3700 ms/forward pass (wall time over 2 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 3 4
+GPU (version 2, pipeline 3, 4 streams): 0.3635 ms/forward pass (wall time over 4 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 3 8
+GPU (version 2, pipeline 3, 8 streams): 0.3668 ms/forward pass (wall time over 8 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 4 1
+GPU (version 2, pipeline 4, 1 streams): 0.3706 ms/forward pass (wall time over 1 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 4 2
+GPU (version 2, pipeline 4, 2 streams): 0.3554 ms/forward pass (wall time over 2 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 4 4
+GPU (version 2, pipeline 4, 4 streams): 0.3564 ms/forward pass (wall time over 4 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 4 8
+GPU (version 2, pipeline 4, 8 streams): 0.3762 ms/forward pass (wall time over 8 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== gelu_forward
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from Gelu
+[ RUN      ] Gelu.V1
+cpu: 19.4103 ms/call (avg over 5)
+[gelu_forward] PASS  (max abs diff = 2.38419e-07 at index 211, tol = 0.001)
+version 1: 0.0158 ms/launch (avg over 100)
+[       OK ] Gelu.V1 (235 ms)
+[ RUN      ] Gelu.V2
+cpu: 19.2945 ms/call (avg over 5)
+[gelu_forward] PASS  (max abs diff = 2.38419e-07 at index 211, tol = 0.001)
+version 2: 0.0145 ms/launch (avg over 100)
+[       OK ] Gelu.V2 (135 ms)
+[----------] 2 tests from Gelu (371 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (371 ms total)
+[  PASSED  ] 2 tests.
+
+== residual_forward
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from ResidualForward
+[ RUN      ] ResidualForward.V1
+cpu: 0.2073 ms/call (avg over 5)
+[residual_forward] PASS  (max abs diff = 0 at index 0, tol = 0.0001)
+version 1: 0.0212 ms/launch (avg over 100)
+[       OK ] ResidualForward.V1 (143 ms)
+[ RUN      ] ResidualForward.V2
+cpu: 0.1359 ms/call (avg over 5)
+[residual_forward] PASS  (max abs diff = 0 at index 0, tol = 0.0001)
+version 2: 0.0212 ms/launch (avg over 100)
+[       OK ] ResidualForward.V2 (36 ms)
+[----------] 2 tests from ResidualForward (180 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (180 ms total)
+[  PASSED  ] 2 tests.
+
+== layernorm_forward
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from LayernormForward
+[ RUN      ] LayernormForward.V1
+cpu: 0.4366 ms/call (avg over 5)
+[layernorm_forward] PASS  (max abs diff = 7.15256e-07 at index 85728, tol = 0.001)
+version 1: 0.0588 ms/launch (avg over 100)
+[       OK ] LayernormForward.V1 (120 ms)
+[ RUN      ] LayernormForward.V2
+cpu: 0.4329 ms/call (avg over 5)
+[layernorm_forward] PASS  (max abs diff = 1.43051e-06 at index 91084, tol = 0.001)
+version 2: 0.0139 ms/launch (avg over 100)
+[       OK ] LayernormForward.V2 (9 ms)
+[----------] 2 tests from LayernormForward (130 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (130 ms total)
+[  PASSED  ] 2 tests.
+
+== softmax_forward
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from SoftmaxForward
+[ RUN      ] SoftmaxForward.V1
+cpu: 2.3833 ms/call (avg over 5)
+[softmax_forward] PASS  (max abs diff = 1.49012e-08 at index 265501, tol = 0.001)
+version 1: 0.1202 ms/launch (avg over 50)
+[       OK ] SoftmaxForward.V1 (135 ms)
+[ RUN      ] SoftmaxForward.V2
+cpu: 2.4171 ms/call (avg over 5)
+[softmax_forward] PASS  (max abs diff = 4.84288e-08 at index 451978, tol = 0.001)
+version 2: 0.0193 ms/launch (avg over 50)
+[       OK ] SoftmaxForward.V2 (25 ms)
+[ RUN      ] SoftmaxForward.V3
+cpu: 2.4746 ms/call (avg over 5)
+[softmax_forward] PASS  (max abs diff = 4.09782e-08 at index 451978, tol = 0.001)
+version 3: 0.0322 ms/launch (avg over 50)
+[       OK ] SoftmaxForward.V3 (26 ms)
+[----------] 3 tests from SoftmaxForward (187 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (187 ms total)
+[  PASSED  ] 3 tests.
+
+== attention_forward
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from AttentionForward
+[ RUN      ] AttentionForward.V1
+cpu: 18.5878 ms/call (avg over 5)
+[attention_forward] PASS  (max abs diff = 1.78814e-07 at index 34370, tol = 0.001)
+version 1: 3.0327 ms/launch (avg over 20)
+[       OK ] AttentionForward.V1 (291 ms)
+[ RUN      ] AttentionForward.V2
+cpu: 18.5368 ms/call (avg over 5)
+[attention_forward] PASS  (max abs diff = 1.78814e-07 at index 67295, tol = 0.001)
+version 2: 0.1576 ms/launch (avg over 20)
+[       OK ] AttentionForward.V2 (127 ms)
+[----------] 2 tests from AttentionForward (418 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (419 ms total)
+[  PASSED  ] 2 tests.
+
+== block_forward 1 gpu 4 1
+GPU (version 1, pipeline 4, 1 streams): 3.2514 ms/forward pass (wall time over 1 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+
+== block_forward 1 gpu 4 2
+GPU (version 1, pipeline 4, 2 streams): 1.9200 ms/forward pass (wall time over 2 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+
+== block_forward 1 gpu 4 4
+GPU (version 1, pipeline 4, 4 streams): 1.9475 ms/forward pass (wall time over 4 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+
+== block_forward 1 gpu 4 8
+GPU (version 1, pipeline 4, 8 streams): 1.8406 ms/forward pass (wall time over 8 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 3 1
+GPU (version 2, pipeline 3, 1 streams): 0.3943 ms/forward pass (wall time over 1 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 3 2
+GPU (version 2, pipeline 3, 2 streams): 0.3817 ms/forward pass (wall time over 2 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 3 4
+GPU (version 2, pipeline 3, 4 streams): 0.3858 ms/forward pass (wall time over 4 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 3 8
+GPU (version 2, pipeline 3, 8 streams): 0.3948 ms/forward pass (wall time over 8 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 4 1
+GPU (version 2, pipeline 4, 1 streams): 0.3802 ms/forward pass (wall time over 1 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 4 2
+GPU (version 2, pipeline 4, 2 streams): 0.3714 ms/forward pass (wall time over 2 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 4 4
+GPU (version 2, pipeline 4, 4 streams): 0.3675 ms/forward pass (wall time over 4 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 4 8
+GPU (version 2, pipeline 4, 8 streams): 0.3731 ms/forward pass (wall time over 8 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== gelu_forward
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from Gelu
+[ RUN      ] Gelu.V1
+cpu: 19.7354 ms/call (avg over 5)
+[gelu_forward] PASS  (max abs diff = 2.38419e-07 at index 211, tol = 0.001)
+version 1: 0.0141 ms/launch (avg over 100)
+[       OK ] Gelu.V1 (238 ms)
+[ RUN      ] Gelu.V2
+cpu: 19.3722 ms/call (avg over 5)
+[gelu_forward] PASS  (max abs diff = 2.38419e-07 at index 211, tol = 0.001)
+version 2: 0.0210 ms/launch (avg over 100)
+[       OK ] Gelu.V2 (137 ms)
+[----------] 2 tests from Gelu (375 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (375 ms total)
+[  PASSED  ] 2 tests.
+
+== residual_forward
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from ResidualForward
+[ RUN      ] ResidualForward.V1
+cpu: 0.1442 ms/call (avg over 5)
+[residual_forward] PASS  (max abs diff = 0 at index 0, tol = 0.0001)
+version 1: 0.0209 ms/launch (avg over 100)
+[       OK ] ResidualForward.V1 (138 ms)
+[ RUN      ] ResidualForward.V2
+cpu: 0.1462 ms/call (avg over 5)
+[residual_forward] PASS  (max abs diff = 0 at index 0, tol = 0.0001)
+version 2: 0.0207 ms/launch (avg over 100)
+[       OK ] ResidualForward.V2 (37 ms)
+[----------] 2 tests from ResidualForward (175 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (175 ms total)
+[  PASSED  ] 2 tests.
+
+== layernorm_forward
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from LayernormForward
+[ RUN      ] LayernormForward.V1
+cpu: 0.4378 ms/call (avg over 5)
+[layernorm_forward] PASS  (max abs diff = 7.15256e-07 at index 85728, tol = 0.001)
+version 1: 0.0664 ms/launch (avg over 100)
+[       OK ] LayernormForward.V1 (116 ms)
+[ RUN      ] LayernormForward.V2
+cpu: 0.4445 ms/call (avg over 5)
+[layernorm_forward] PASS  (max abs diff = 1.43051e-06 at index 91084, tol = 0.001)
+version 2: 0.0286 ms/launch (avg over 100)
+[       OK ] LayernormForward.V2 (11 ms)
+[----------] 2 tests from LayernormForward (128 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (128 ms total)
+[  PASSED  ] 2 tests.
+
+== softmax_forward
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from SoftmaxForward
+[ RUN      ] SoftmaxForward.V1
+cpu: 2.4657 ms/call (avg over 5)
+[softmax_forward] PASS  (max abs diff = 1.49012e-08 at index 265501, tol = 0.001)
+version 1: 0.1082 ms/launch (avg over 50)
+[       OK ] SoftmaxForward.V1 (130 ms)
+[ RUN      ] SoftmaxForward.V2
+cpu: 2.3902 ms/call (avg over 5)
+[softmax_forward] PASS  (max abs diff = 4.84288e-08 at index 451978, tol = 0.001)
+version 2: 0.0183 ms/launch (avg over 50)
+[       OK ] SoftmaxForward.V2 (25 ms)
+[ RUN      ] SoftmaxForward.V3
+cpu: 2.3688 ms/call (avg over 5)
+[softmax_forward] PASS  (max abs diff = 4.09782e-08 at index 451978, tol = 0.001)
+version 3: 0.0230 ms/launch (avg over 50)
+[       OK ] SoftmaxForward.V3 (25 ms)
+[----------] 3 tests from SoftmaxForward (181 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (181 ms total)
+[  PASSED  ] 3 tests.
+
+== attention_forward
+Running main() from D:\Hugo\compar-proj2\third_party\googletest\googletest\src\gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from AttentionForward
+[ RUN      ] AttentionForward.V1
+cpu: 18.6660 ms/call (avg over 5)
+[attention_forward] PASS  (max abs diff = 1.78814e-07 at index 34370, tol = 0.001)
+version 1: 3.0630 ms/launch (avg over 20)
+[       OK ] AttentionForward.V1 (291 ms)
+[ RUN      ] AttentionForward.V2
+cpu: 18.8090 ms/call (avg over 5)
+[attention_forward] PASS  (max abs diff = 1.78814e-07 at index 67295, tol = 0.001)
+version 2: 0.1417 ms/launch (avg over 20)
+[       OK ] AttentionForward.V2 (129 ms)
+[----------] 2 tests from AttentionForward (421 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (421 ms total)
+[  PASSED  ] 2 tests.
+
+== block_forward 1 gpu 4 1
+GPU (version 1, pipeline 4, 1 streams): 3.4203 ms/forward pass (wall time over 1 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+
+== block_forward 1 gpu 4 2
+GPU (version 1, pipeline 4, 2 streams): 1.9047 ms/forward pass (wall time over 2 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+
+== block_forward 1 gpu 4 4
+GPU (version 1, pipeline 4, 4 streams): 1.8448 ms/forward pass (wall time over 4 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+
+== block_forward 1 gpu 4 8
+GPU (version 1, pipeline 4, 8 streams): 1.8517 ms/forward pass (wall time over 8 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 9.53674e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 3 1
+GPU (version 2, pipeline 3, 1 streams): 0.3790 ms/forward pass (wall time over 1 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 3 2
+GPU (version 2, pipeline 3, 2 streams): 0.3683 ms/forward pass (wall time over 2 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 3 4
+GPU (version 2, pipeline 3, 4 streams): 0.3817 ms/forward pass (wall time over 4 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 3 8
+GPU (version 2, pipeline 3, 8 streams): 0.3687 ms/forward pass (wall time over 8 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 4 1
+GPU (version 2, pipeline 4, 1 streams): 0.3693 ms/forward pass (wall time over 1 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 4 2
+GPU (version 2, pipeline 4, 2 streams): 0.3642 ms/forward pass (wall time over 2 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 4 4
+GPU (version 2, pipeline 4, 4 streams): 0.3664 ms/forward pass (wall time over 4 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+
+== block_forward 2 gpu 4 8
+GPU (version 2, pipeline 4, 8 streams): 0.3727 ms/forward pass (wall time over 8 x 50 passes)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+[block_forward (streams)] PASS  (max abs diff = 8.10623e-06 at index 201398, tol = 0.02)
+

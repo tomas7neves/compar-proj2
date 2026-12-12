@@ -1,0 +1,8 @@
+﻿name, driver_version, memory.total [MiB], clocks.max.sm [MHz]
+NVIDIA GeForce RTX 4060, 610.88, 8188 MiB, 3180 MHz
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2024 NVIDIA Corporation
+Built on Wed_Oct_30_01:18:48_Pacific_Daylight_Time_2024
+Cuda compilation tools, release 12.6, V12.6.85
+Build cuda_12.6.r12.6/compiler.35059454_0
+AMD Ryzen 5 3600X 6-Core Processor             
